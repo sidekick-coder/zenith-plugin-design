@@ -1,10 +1,15 @@
 import fs from 'fs'
 import path from 'path'
-import { $try, LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
-import { dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
+import template from 'lodash-es/template.js'
+import { $try, firstDefined, LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
+import { config, dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
 import { yml } from '@sidekick-coder/zenith-kit/shared'
+import { set } from 'lodash-es'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletSchema } from '#shared/schemas/palletSchema.ts'
+import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
+
+const v = validator.v
 
 export interface PalletSource {
     id: string
@@ -44,7 +49,13 @@ export default class PalletService {
     }
 
     public add(pallet: PalletData) {
-        this.pallets.set(pallet.id, pallet)
+        this.pallets.set(pallet.id, {
+            id: pallet.id,
+            source: pallet.source,
+            name: pallet.name,
+            tokens: pallet.tokens ?? {},
+            options: pallet.options ?? {},
+        })
     }
 
     public addSource(source: PalletSource) {
@@ -86,11 +97,7 @@ export default class PalletService {
             return
         }
 
-        const [error, pallet] = $try.sync(() => validator.validate({
-            id: data.id,
-            name: data.name,
-            tokens: {},
-        }, palletSchema))
+        const [error, resolved] = await $try(() => this.resolve(directory, data))
 
         if (error) {
             this.logger.warn('failed to validate pallet directory index', {
@@ -100,12 +107,113 @@ export default class PalletService {
             return
         }
 
+        const pallet = validator.validate(resolved, palletSchema)
+
         this.add({
             ...pallet,
             source,
         })
 
         return pallet
+    }
+
+    public async resolve(directory: string, payload: Record<string, unknown>) {
+        const context: Record<string, unknown> = { options: {}, }
+
+        let options = payload.options || {}
+
+        if (typeof options === 'string' && options.startsWith('@')) {
+            const filename = path.resolve(directory, options.slice(1))
+
+            const data = await readAndParse(filename)
+
+
+            if (!data) {
+                this.logger.warn('failed to read pallet options file', { filename })
+            }
+
+            if (data) {
+                options = data
+
+                this.logger.verbose('loaded pallet options file', {
+                    filename,
+                    options 
+                })
+            }
+        }
+
+        for (const [key, def] of Object.entries(options ?? {})) {
+            const value = firstDefined(
+                config.get(`design.pallets.${payload.id}.${key}`),
+                def.default,
+            )
+
+            if (value) {
+                set(context, `options.${key}`, value)
+            }
+        }
+
+        this.logger.verbose('resolved pallet options', {
+            id: payload.id,
+            options: context.options 
+        })
+
+        const tokens: Record<string, string> = {}
+
+        const all = Array.isArray(payload.tokens) ? payload.tokens : []
+        const records = all.filter(v => typeof v === 'object') as Record<string, string>[]
+        const references = all.filter(v => typeof v === 'string') as string[]
+
+        for (const record of records) {
+            Object.assign(tokens, record)
+        }
+
+        for (const reference of references) {
+            const resolved = this.interpolate(reference, context)
+
+            if (!resolved.startsWith('@')) {
+                this.logger.warn('invalid pallet token reference', {
+                    reference,
+                    resolved,
+                })
+                continue
+            }
+
+            const filename = path.resolve(directory, resolved.slice(1))
+            const data = await readAndParse(filename)
+
+            if (!data) {
+                this.logger.warn('failed to read pallet token file', { filename })
+                continue
+            }
+
+            const [error, tokenRecord] = $try.sync(() => validator.validate(data, v => v.record(v.string(), v.string())))
+
+            if (error) {
+                this.logger.warn('failed to validate pallet token file', {
+                    filename,
+                    error,
+                })
+                continue
+            }
+
+            Object.assign(tokens, tokenRecord)
+        }
+
+        for (const [name, value] of Object.entries(tokens)) {
+            tokens[name] = this.interpolate(value, context)
+        }
+
+        return {
+            id: payload.id,
+            name: payload.name,
+            options: options,
+            tokens,
+        }
+    }
+
+    private interpolate(value: string, context: Record<string, unknown>) {
+        return template(value, { interpolate: /{{([\s\S]+?)}}/g, })(context)
     }
 
     public async loadSource(source: PalletSource) {
@@ -126,7 +234,7 @@ export default class PalletService {
             this.logger.verbose('loaded pallet file', {
                 filename,
                 source: source,
-                pallet 
+                pallet
             })
         }
     }

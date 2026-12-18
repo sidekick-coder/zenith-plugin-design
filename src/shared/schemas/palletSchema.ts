@@ -7,11 +7,19 @@ export interface PalletUpdateSchema extends ValidatorOutput<typeof palletSchema.
 
 const v = validator.v 
 
+const option = v.looseObject({
+    type: v.picklist(['string', 'select']),
+    label: v.optional(v.string()),
+    description: v.optional(v.string()),
+    default: v.optional(v.string()),
+})
+
 export function palletSchema() {
     return v.object({
         id: v.string(),
         name: v.optional(v.string()),
         tokens: v.optional(v.record(v.string(), v.string()), {}),
+        options: v.optional(v.record(v.string(), option), {}),
     })
 }
 
