@@ -9,8 +9,8 @@ const v = validator.v
 export function tokenSchema() {
     return v.object({
         name: v.string(),
-        type: v.string(),
         value: v.string(),
+        source: v.optional(v.string()),
     })
 }
 
@@ -22,12 +22,9 @@ tokenSchema.record = () => validator.create(v => v.pipe(
                 return [name, token]
             }
 
-            const separator = token.indexOf(':')
-
             return [name, {
                 name,
-                type: separator === -1 ? 'string' : token.slice(0, separator),
-                value: separator === -1 ? token : token.slice(separator + 1),
+                value: token,
             }]
         })
     )),

@@ -4,6 +4,7 @@ import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith
 import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
+import TokenValue from '#client/components/TokenValue.vue'
 
 const items = ref<TokenSchema[]>([])
 const loading = ref(false)
@@ -13,10 +14,6 @@ const fields = defineFormFields({
     name: {
         component: 'text-field',
         label: $t('Name'),
-    },
-    type: {
-        component: 'text-field',
-        label: $t('Type'),
     },
     value: {
         component: 'text-field',
@@ -29,11 +26,6 @@ const columns = defineColumns<TokenSchema>([
         id: 'name',
         label: $t('Name'),
         field: 'name',
-    },
-    {
-        id: 'type',
-        label: $t('Type'),
-        field: 'type',
     },
     {
         id: 'value',
@@ -130,6 +122,10 @@ onMounted(load)
         :columns="columns"
         hide-pagination
     >
+        <template #row-value="{ row }">
+            <TokenValue :value="row.value" />
+        </template>
+
         <template #row-actions="{ row }">
             <div class="flex items-center justify-end gap-2">
                 <DialogForm
@@ -139,12 +135,10 @@ onMounted(load)
                     :schema="tokenSchema()"
                     :fields="{
                         name: { component: 'hidden' },
-                        type: fields.type,
                         value: fields.value,
                     }"
                     :values="{
                         name: row.name,
-                        type: row.type,
                         value: row.value
                     }"
                 >

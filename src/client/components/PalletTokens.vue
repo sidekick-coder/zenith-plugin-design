@@ -4,6 +4,7 @@ import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith
 import { validator } from '@sidekick-coder/zenith-kit/shared'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable, DialogForm, Icon, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import type { PalletSchema } from '#shared/schemas/palletSchema.ts'
+import TokenValue from '#client/components/TokenValue.vue'
 
 interface TokenRow {
     name: string
@@ -130,6 +131,9 @@ async function destroyToken(name: string) {
                 :columns="columns"
                 hide-pagination
             >
+                <template #row-value="{ row }">
+                    <TokenValue :value="row.value" />
+                </template>
                 <template #row-actions="{ row }">
                     <div
                         v-if="editable"
