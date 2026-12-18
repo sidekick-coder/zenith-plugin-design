@@ -6,17 +6,24 @@ export default defineListener('admin:registered', ({ admin }) => {
         label: $t('desgin'),
     })
 
-    admin.menu.add({
-        label: 'config',
-        icon: 'settings',
-        group: 'design',
-        to: '/design/config',
-    })
+    // admin.menu.add({
+    //     label: 'config',
+    //     icon: 'settings',
+    //     group: 'design',
+    //     to: '/design/config',
+    // })
 
     admin.menu.add({
         label: 'tokens',
-        icon: 'key-round',
+        icon: 'boxes',
         group: 'design',
         to: '/design/tokens',
+    })
+
+    admin.menu.add({
+        label: 'pallets',
+        icon: 'palette',
+        group: 'design',
+        to: '/design/pallets',
     })
 })

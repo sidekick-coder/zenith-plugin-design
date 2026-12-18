@@ -1,4 +1,3 @@
-import path from 'path'
 import { LoggerService } from '@sidekick-coder/zenith-kit/shared'
 import TokenService from './TokenService.ts'
 import PalletService from './PalletService.ts'
@@ -20,5 +19,10 @@ export default class DesignService {
         this.tokens = new TokenService()
 
         this.pallets = new PalletService({ logger: this.logger })
+    }
+
+    public async load() {
+        await this.pallets.load()
+        await this.tokens.load()
     }
 }

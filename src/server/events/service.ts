@@ -18,5 +18,5 @@ export default defineListener('plugins:loaded', async () => {
 
     await emmitter.emitAndWait('design:registered', { design })
 
-    await design.tokens.load()
+    await design.load()
 })

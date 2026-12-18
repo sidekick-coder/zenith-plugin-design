@@ -1,10 +1,10 @@
 import fs from 'fs'
 import path from 'path'
 import { $try, LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
-import { dataPath, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
+import { dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
 import { yml } from '@sidekick-coder/zenith-kit/shared'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
-import type { PalletSchema } from '#shared/schemas/palletSchema.ts'
+import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
 
 export interface PalletSource {
     id: string
@@ -73,15 +73,13 @@ export default class PalletService {
             ...pallet,
             source,
         })
+
+        return pallet
     }
 
     public async loadSource(source: PalletSource) {
-        const exists = await fs.promises.access(source.directory)
-            .then(() => true)
-            .catch(() => false)
-
-        if (!exists) {
-            this.logger.warn('source does not exist', { source })
+        if (!(await directoryExists(source.directory))) {
+            return this.logger.verbose('source does not exist', { source })
         }
 
         const files = await fs.promises.readdir(source.directory)
@@ -89,7 +87,13 @@ export default class PalletService {
         for (const file of files) {
             const filename = path.join(source.directory, file)
 
-            await this.loadFile(filename, source.id)
+            const pallet = await this.loadFile(filename, source.id)
+
+            this.logger.verbose('loaded pallet file', {
+                filename,
+                source: source,
+                pallet 
+            })
         }
     }
 
@@ -105,10 +109,13 @@ export default class PalletService {
         return Array.from(this.pallets.values())
     }
 
-    public async put(pallet: PalletSchema) {
+    public async put(payload: PalletCreateSchema) {
+        const pallet = validator.validate(payload, palletSchema)
         const filename = dataPath('pallets', `${pallet.id}.yml`)
 
         const content = yml.stringify(pallet)
+
+        await fs.promises.mkdir(path.dirname(filename), { recursive: true })
 
         await fs.promises.writeFile(filename, content, 'utf-8')
 
