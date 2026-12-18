@@ -14,10 +14,6 @@ const fields = defineFormFields({
         component: 'text-field',
         label: $t('Name'),
     },
-    description: {
-        component: 'text-field',
-        label: $t('Description'),
-    },
     type: {
         component: 'text-field',
         label: $t('Type'),
@@ -59,7 +55,7 @@ async function load() {
     loading.value = false
 }
 
-async function create(data: TokenSchema) {
+async function save(data: TokenSchema) {
     const [error] = await fetcher.try('/api/design/tokens', {
         method: 'PUT',
         data,
@@ -119,7 +115,7 @@ onMounted(load)
                 :schema="tokenSchema()"
                 :title="$t('Add new token')"
                 :description="$t('Create a design token')"
-                :handle="create"
+                :handle="save"
             >
                 <z-btn>
                     {{ $t('Add new') }}
@@ -134,15 +130,31 @@ onMounted(load)
         :columns="columns"
         hide-pagination
     >
-        <template #row-name="{ row }">
-            <div class="flex flex-col gap-1">
-                <span class="font-medium">{{ row.name }}</span>
-                <span class="text-sm text-muted-foreground">{{ row.description }}</span>
-            </div>
-        </template>
-
         <template #row-actions="{ row }">
             <div class="flex items-center justify-end gap-2">
+                <DialogForm
+                    :title="$t('Edit token')"
+                    :description="$t('Update the token type and value')"
+                    :handle="save"
+                    :schema="tokenSchema()"
+                    :fields="{
+                        name: { component: 'hidden' },
+                        type: fields.type,
+                        value: fields.value,
+                    }"
+                    :values="{
+                        name: row.name,
+                        type: row.type,
+                        value: row.value
+                    }"
+                >
+                    <ZBtn
+                        variant="ghost"
+                        size="icon"
+                    >
+                        <Icon name="Edit" />
+                    </ZBtn>
+                </DialogForm>
                 <AlertButton
                     variant="ghost"
                     size="icon"

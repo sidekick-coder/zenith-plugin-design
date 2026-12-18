@@ -1,10 +1,9 @@
 import { config } from '@sidekick-coder/zenith-kit/server'
 import { validator } from '@sidekick-coder/zenith-kit/shared'
-import { tokenRecordSchema } from '#shared/schemas/tokenSchema.ts'
+import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 
 export interface TokenData {
     name: string
-    description: string
     type: string
     value: string
     source?: string
@@ -25,13 +24,12 @@ export default class TokenService {
     public async loadConfigTokens() {
         const tokens = validator.validate(
             config.get<Record<string, string | TokenData>>('design.tokens', {}),
-            tokenRecordSchema()
+            tokenSchema.record()
         )
 
         for (const [name, token] of Object.entries(tokens)) {
             this.add({
                 name,
-                description: token.description,
                 type: token.type,
                 value: token.value,
                 source: 'config',
@@ -60,7 +58,7 @@ export default class TokenService {
     }
 
     public async put(data: Omit<TokenData, 'source'>) {
-        config.set(`design.tokens.${data.name}`, data)
+        config.set(`design.tokens.${data.name}`, `${data.type}:${data.value}`)
 
         this.add({
             ...data,
