@@ -7,9 +7,7 @@ import { yml } from '@sidekick-coder/zenith-kit/shared'
 import { set } from 'lodash-es'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletSchema } from '#shared/schemas/palletSchema.ts'
-import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 
-const v = validator.v
 
 export interface PalletSource {
     id: string
@@ -20,13 +18,10 @@ export interface PalletServiceOptions {
     logger?: LoggerService
 }
 
-export interface PalletData extends PalletSchema {
-    source: string
-}
 
 export default class PalletService {
     public sources: Map<string, PalletSource>
-    public pallets: Map<string, PalletData>
+    public pallets: Map<string, PalletSchema>
     public logger: LoggerService
 
     constructor(options: PalletServiceOptions = {}) {
@@ -48,13 +43,14 @@ export default class PalletService {
         })
     }
 
-    public add(pallet: PalletData) {
+    public add(pallet: PalletSchema) {
         this.pallets.set(pallet.id, {
             id: pallet.id,
             source: pallet.source,
             name: pallet.name,
             tokens: pallet.tokens ?? {},
             options: pallet.options ?? {},
+            config: pallet.config ?? {},
         })
     }
 
@@ -208,6 +204,7 @@ export default class PalletService {
             id: payload.id,
             name: payload.name,
             options: options,
+            config: config.get(`design.pallets.${payload.id}`) ?? {},
             tokens,
         }
     }

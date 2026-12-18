@@ -17,9 +17,11 @@ const option = v.looseObject({
 export function palletSchema() {
     return v.object({
         id: v.string(),
+        source: v.optional(v.string()),
         name: v.optional(v.string()),
         tokens: v.optional(v.record(v.string(), v.string()), {}),
         options: v.optional(v.record(v.string(), option), {}),
+        config: v.optional(v.record(v.string(), v.any()), {}),
     })
 }
 

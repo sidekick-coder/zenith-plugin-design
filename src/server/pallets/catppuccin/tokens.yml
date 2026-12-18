@@ -1,7 +1,7 @@
 background: "ref:color-surface0"
 foreground: "ref:color-text"
 
-primary: "ref:color-mauve"
+primary: "ref:color-{{ options.accent }}"
 primary_foreground: "ref:color-lavender"
 
 secondary: "ref:color-teal"

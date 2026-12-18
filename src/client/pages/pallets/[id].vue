@@ -4,14 +4,13 @@ import { fetcher, useForm, useRoute, useRouteQuery, useRouter } from '@sidekick-
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, FormTextField, PageSubtitle, PageTitle, Tabs, TabsContent, TabsList, TabsTrigger, TextField, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletSchema, PalletUpdateSchema } from '#shared/schemas/palletSchema.ts'
+import PalletOptions from '#client/components/PalletOptions.vue'
 import PalletTokens from '#client/components/PalletTokens.vue'
-
-type PalletDetail = PalletSchema & { source: string }
 
 const route = useRoute()
 const router = useRouter()
 const tab = useRouteQuery('tab', 'tokens')
-const pallet = ref<PalletDetail>()
+const pallet = ref<PalletSchema>()
 const loading = ref(false)
 const saving = ref(false)
 const { handleSubmit, setValues } = useForm(palletSchema.update())
@@ -21,7 +20,7 @@ const editable = computed(() => pallet.value?.source === 'user')
 async function load() {
     loading.value = true
 
-    const [error, response] = await fetcher.try<PalletDetail[]>('/api/design/pallets')
+    const [error, response] = await fetcher.try<PalletSchema[]>('/api/design/pallets')
 
     if (error) {
         loading.value = false
@@ -137,10 +136,19 @@ onMounted(load)
                 class="w-full"
             >
                 <TabsList>
+                    <TabsTrigger value="options">
+                        {{ $t('Options') }}
+                    </TabsTrigger>
                     <TabsTrigger value="tokens">
                         {{ $t('Tokens') }}
                     </TabsTrigger>
                 </TabsList>
+                <TabsContent value="options">
+                    <PalletOptions
+                        v-if="pallet"
+                        v-model:pallet="pallet"
+                    />
+                </TabsContent>
                 <TabsContent value="tokens">
                     <PalletTokens
                         v-if="pallet"
