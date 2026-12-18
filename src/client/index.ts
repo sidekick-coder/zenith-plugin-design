@@ -3,7 +3,7 @@ import { definePlugin } from '@sidekick-coder/zenith-kit/shared'
 
 export default definePlugin(async () => {
     await emmitter.addSource({
-        id: 'starter',
+        id: 'design',
         files: import.meta.glob('./events/*.ts'),
     })
 })

@@ -1,8 +1,10 @@
 import { config } from '@sidekick-coder/zenith-kit/server'
-import { o } from '@sidekick-coder/zenith-kit/server/MiddlewareRegistry-DpritZdo'
+import { validator } from '@sidekick-coder/zenith-kit/shared'
+import { tokenRecordSchema } from '#shared/schemas/tokenSchema.ts'
 
 export interface TokenData {
     name: string
+    description: string
     type: string
     value: string
     source?: string
@@ -21,7 +23,20 @@ export default class TokenService {
 
 
     public async loadConfigTokens() {
+        const tokens = validator.validate(
+            config.get<Record<string, string | TokenData>>('design.tokens', {}),
+            tokenRecordSchema()
+        )
 
+        for (const [name, token] of Object.entries(tokens)) {
+            this.add({
+                name,
+                description: token.description,
+                type: token.type,
+                value: token.value,
+                source: 'config',
+            })
+        }
     }
 
     public async loadPalletTokens() {
@@ -44,13 +59,11 @@ export default class TokenService {
         return Array.from(this.tokens.values())
     }
 
-    public async put(name: string, value: string) {
-        config.set(`design.tokens.${name}`, value)
+    public async put(data: Omit<TokenData, 'source'>) {
+        config.set(`design.tokens.${data.name}`, data)
 
         this.add({
-            name,
-            type: 'string',
-            value,
+            ...data,
             source: 'config',
         })
     }

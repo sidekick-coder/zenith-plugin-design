@@ -1,0 +1,157 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
+import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
+import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
+
+const items = ref<TokenSchema[]>([])
+const loading = ref(false)
+const deletingItems = ref<string[]>([])
+
+const fields = defineFormFields({
+    name: {
+        component: 'text-field',
+        label: $t('Name'),
+    },
+    description: {
+        component: 'text-field',
+        label: $t('Description'),
+    },
+    type: {
+        component: 'text-field',
+        label: $t('Type'),
+    },
+    value: {
+        component: 'text-field',
+        label: $t('Value'),
+    },
+})
+
+const columns = defineColumns<TokenSchema>([
+    {
+        id: 'name',
+        label: $t('Name'),
+        field: 'name',
+    },
+    {
+        id: 'type',
+        label: $t('Type'),
+        field: 'type',
+    },
+    {
+        id: 'value',
+        label: $t('Value'),
+        field: 'value',
+    },
+    { id: 'actions' },
+])
+
+async function load() {
+    loading.value = true
+
+    const [error, response] = await fetcher.try<TokenSchema[]>('/api/design/tokens')
+
+    if (!error) {
+        items.value = response
+    }
+
+    loading.value = false
+}
+
+async function create(data: TokenSchema) {
+    const [error] = await fetcher.try('/api/design/tokens', {
+        method: 'PUT',
+        data,
+    })
+
+    if (error) {
+        throw error
+    }
+
+    await load()
+}
+
+async function destroy(name: string) {
+    deletingItems.value.push(name)
+
+    const [error] = await fetcher.try(`/api/design/tokens/${encodeURIComponent(name)}`, { method: 'DELETE', })
+
+    deletingItems.value = deletingItems.value.filter(item => item !== name)
+
+    if (!error) {
+        await load()
+    }
+}
+
+async function refresh() {
+    loading.value = true
+
+    const [error] = await fetcher.try('/api/design/tokens/refresh', { method: 'POST' })
+
+    if (!error) {
+        await load()
+    }
+
+    loading.value = false
+}
+
+onMounted(load)
+</script>
+
+<template>
+    <div class="mb-6 flex">
+        <div class="flex-1">
+            <PageTitle>{{ $t('Tokens') }}</PageTitle>
+            <PageSubtitle>{{ $t('Manage design tokens') }}</PageSubtitle>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <z-btn
+                :handler="refresh"
+                variant="outline"
+            >
+                <Icon name="RefreshCw" />
+            </z-btn>
+
+            <DialogForm
+                :fields="fields"
+                :schema="tokenSchema()"
+                :title="$t('Add new token')"
+                :description="$t('Create a design token')"
+                :handle="create"
+            >
+                <z-btn>
+                    {{ $t('Add new') }}
+                </z-btn>
+            </DialogForm>
+        </div>
+    </div>
+
+    <DataTable
+        v-model:rows="items"
+        v-model:loading="loading"
+        :columns="columns"
+        hide-pagination
+    >
+        <template #row-name="{ row }">
+            <div class="flex flex-col gap-1">
+                <span class="font-medium">{{ row.name }}</span>
+                <span class="text-sm text-muted-foreground">{{ row.description }}</span>
+            </div>
+        </template>
+
+        <template #row-actions="{ row }">
+            <div class="flex items-center justify-end gap-2">
+                <AlertButton
+                    variant="ghost"
+                    size="icon"
+                    :loading="deletingItems.includes(row.name)"
+                    @confirm="destroy(row.name)"
+                >
+                    <Icon name="Trash2" />
+                </AlertButton>
+            </div>
+        </template>
+    </DataTable>
+</template>

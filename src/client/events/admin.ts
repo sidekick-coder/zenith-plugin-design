@@ -12,4 +12,11 @@ export default defineListener('admin:registered', ({ admin }) => {
         group: 'design',
         to: '/design/config',
     })
+
+    admin.menu.add({
+        label: 'tokens',
+        icon: 'key-round',
+        group: 'design',
+        to: '/design/tokens',
+    })
 })

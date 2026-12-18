@@ -5,10 +5,12 @@ import design from '#server/facades/design.ts'
 export default defineHandler(async ({ body }) => {
     const payload = validator.validate(body, v => v.object({
         name: v.string(),
+        description: v.string(),
+        type: v.string(),
         value: v.string(),
     }))
 
-    await design.tokens.put(payload.name, payload.value)
+    await design.tokens.put(payload)
 
     return { success: true, }
 })
