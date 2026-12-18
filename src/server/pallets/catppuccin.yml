@@ -1,0 +1,42 @@
+name: catppuccin
+colors:
+    rosewater: "#f5e0dc"
+    flamingo: "#f2cdcd"
+    pink: "#f5c2e7"
+    mauve: "#cba6f7"
+    red: "#f38ba8"
+    maroon: "#eba0ac"
+    peach: "#fab387"
+    yellow: "#f9e2af"
+    green: "#a6e3a1"
+    teal: "#94e2d5"
+    sky: "#89dceb"
+    sapphire: "#74c7ec"
+    blue: "#89b4fa"
+    lavender: "#b4befe"
+
+    surface0: "#1e1e2e"
+    surface1: "#313244"
+    surface2: "#45475a"
+
+    overlay0: "#6e6a86"
+    overlay1: "#988ba2"
+    overlay2: "#cdd6f4"
+tokens:
+    background: "{{ colors.surface0 }}"
+    foreground: "{{ colors.text }}"
+
+    primary: "{{ colors.blue }}"
+    primary_foreground: "{{ colors.lavender }}"
+
+    secondary: "{{ colors.mauve }}"
+    secondary_foreground: "{{ colors.lavender }}"
+
+    accent: "{{ colors.teal }}"
+    accent_foreground: "{{ colors.lavender }}"
+
+    destructive: "{{ colors.red }}"
+    destructive_foreground: "{{ colors.lavender }}"
+
+    muted: "{{ colors.flamingo }}"
+    muted_foreground: "{{ colors.lavender }}"
