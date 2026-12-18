@@ -24,7 +24,7 @@ export default defineListener('router:registered', ({ router }) => {
     router.addSource({
         files: pages(import.meta.glob('../pages/**/*.vue', { eager: true })),
         strip: ['pages'],
-        prefix: '/design',
+        prefix: '/admin/design',
         layout: 'admin',
         guard: guard('auth:required'),
     })

@@ -4,7 +4,7 @@ import { $try, LoggerService, validator } from '@sidekick-coder/zenith-kit/share
 import { dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
 import { yml } from '@sidekick-coder/zenith-kit/shared'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
-import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
+import type { PalletSchema } from '#shared/schemas/palletSchema.ts'
 
 export interface PalletSource {
     id: string
@@ -77,6 +77,37 @@ export default class PalletService {
         return pallet
     }
 
+    public async loadDirectory(directory: string, source = 'unknown') {
+        const filename = path.join(directory, 'index.yml')
+        const data = await readAndParse(filename) as Record<string, unknown> | null
+
+        if (!data) {
+            this.logger.warn('failed to read pallet directory index', { directory })
+            return
+        }
+
+        const [error, pallet] = $try.sync(() => validator.validate({
+            id: data.id,
+            name: data.name,
+            tokens: {},
+        }, palletSchema))
+
+        if (error) {
+            this.logger.warn('failed to validate pallet directory index', {
+                filename,
+                error,
+            })
+            return
+        }
+
+        this.add({
+            ...pallet,
+            source,
+        })
+
+        return pallet
+    }
+
     public async loadSource(source: PalletSource) {
         if (!(await directoryExists(source.directory))) {
             return this.logger.verbose('source does not exist', { source })
@@ -86,8 +117,11 @@ export default class PalletService {
 
         for (const file of files) {
             const filename = path.join(source.directory, file)
+            const stats = await fs.promises.stat(filename)
 
-            const pallet = await this.loadFile(filename, source.id)
+            const pallet = stats.isDirectory()
+                ? await this.loadDirectory(filename, source.id)
+                : await this.loadFile(filename, source.id)
 
             this.logger.verbose('loaded pallet file', {
                 filename,
@@ -109,7 +143,7 @@ export default class PalletService {
         return Array.from(this.pallets.values())
     }
 
-    public async put(payload: PalletCreateSchema) {
+    public async put(payload: PalletSchema) {
         const pallet = validator.validate(payload, palletSchema)
         const filename = dataPath('pallets', `${pallet.id}.yml`)
 

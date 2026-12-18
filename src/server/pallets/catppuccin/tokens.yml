@@ -1,0 +1,17 @@
+background: "ref:color-surface0"
+foreground: "ref:color-text"
+
+primary: "ref:color-mauve"
+primary_foreground: "ref:color-lavender"
+
+secondary: "ref:color-teal"
+secondary_foreground: "ref:color-lavender"
+
+accent: "ref:color-yellow"
+accent_foreground: "ref:color-lavender"
+
+destructive: "ref:color-red"
+destructive_foreground: "ref:color-lavender"
+
+muted: "ref:color-surface1"
+muted_foreground: "ref:color-subtext1"

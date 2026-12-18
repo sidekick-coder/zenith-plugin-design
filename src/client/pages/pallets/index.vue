@@ -5,7 +5,9 @@ import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, TextField, ZAlert
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
 
-const items = ref<PalletSchema[]>([])
+type PalletListItem = PalletSchema & { source: string }
+
+const items = ref<PalletListItem[]>([])
 const search = ref('')
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
@@ -50,7 +52,7 @@ const filteredItems = computed(() => {
 async function load() {
     loading.value = true
 
-    const [error, response] = await fetcher.try<PalletSchema[]>('/api/design/pallets')
+    const [error, response] = await fetcher.try<PalletListItem[]>('/api/design/pallets')
 
     if (!error) {
         items.value = response
@@ -125,11 +127,12 @@ onMounted(load)
                 <ZBtn
                     variant="ghost"
                     size="icon"
-                    :to="`/design/pallets/${encodeURIComponent(row.id)}`"
+                    :to="`/admin/design/pallets/${encodeURIComponent(row.id)}`"
                 >
                     <Icon name="Eye" />
                 </ZBtn>
                 <AlertButton
+                    v-if="row.source === 'user'"
                     variant="ghost"
                     size="icon"
                     :loading="deletingItems.includes(row.id)"

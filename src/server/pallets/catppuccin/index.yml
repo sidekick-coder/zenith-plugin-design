@@ -1,0 +1,7 @@
+id: catppuccin
+name: Catppuccin
+description: A soothing pastel theme for code editors and terminal applications.
+options: "@options.yml"
+tokens:
+    - "@tokens.yml"
+    - "@flavors/{{ options.flavor }}.yml"

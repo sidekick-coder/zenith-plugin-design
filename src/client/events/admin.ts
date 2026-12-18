@@ -10,20 +10,20 @@ export default defineListener('admin:registered', ({ admin }) => {
     //     label: 'config',
     //     icon: 'settings',
     //     group: 'design',
-    //     to: '/design/config',
+    //     to: '/admin/design/config',
     // })
 
     admin.menu.add({
         label: 'tokens',
         icon: 'boxes',
         group: 'design',
-        to: '/design/tokens',
+        to: '/admin/design/tokens',
     })
 
     admin.menu.add({
         label: 'pallets',
         icon: 'palette',
         group: 'design',
-        to: '/design/pallets',
+        to: '/admin/design/pallets',
     })
 })
