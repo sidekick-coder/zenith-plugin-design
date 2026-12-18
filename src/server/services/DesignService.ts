@@ -16,9 +16,13 @@ export default class DesignService {
     constructor(options: DesignServiceOptions = {}) {
         this.logger = options.logger ?? new LoggerService()
 
-        this.tokens = new TokenService()
 
         this.pallets = new PalletService({ logger: this.logger })
+
+        this.tokens = new TokenService({
+            logger: this.logger,
+            pallets: this.pallets,
+        })
     }
 
     public async load() {

@@ -248,6 +248,10 @@ export default class PalletService {
         return Array.from(this.pallets.values())
     }
 
+    public find(id: string) {
+        return this.pallets.get(id)
+    }
+
     public async put(payload: PalletSchema) {
         const pallet = validator.validate(payload, palletSchema)
         const filename = dataPath('pallets', `${pallet.id}.yml`)

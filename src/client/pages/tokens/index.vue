@@ -28,6 +28,11 @@ const columns = defineColumns<TokenSchema>([
         field: 'name',
     },
     {
+        id: 'source',
+        label: $t('Source'),
+        field: 'source',
+    },
+    {
         id: 'value',
         label: $t('Value'),
         field: 'value',

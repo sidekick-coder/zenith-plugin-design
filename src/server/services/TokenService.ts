@@ -1,19 +1,28 @@
 import { config } from '@sidekick-coder/zenith-kit/server'
-import { validator } from '@sidekick-coder/zenith-kit/shared'
+import { LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
+import type PalletService from './PalletService.ts'
 import { tokenSchema  } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
 
+export interface PalletServiceOptions {
+    logger: LoggerService
+    pallets: PalletService
+}
+
 export default class TokenService {
     public tokens: Map<string, TokenSchema>
+    public pallets: PalletService
+    public logger: LoggerService
 
-    constructor() {
+    constructor(options: PalletServiceOptions) {
+        this.pallets = options.pallets
+        this.logger = options.logger
         this.tokens = new Map()
     }
 
     public add(data: TokenSchema) {
         this.tokens.set(data.name, data)
     }
-
 
     public async loadConfigTokens() {
         const tokens = validator.validate(
@@ -31,7 +40,26 @@ export default class TokenService {
     }
 
     public async loadPalletTokens() {
-        // later load pallet tokens
+        const id = config.get<string>('design.pallet')
+
+        if (!id) {
+            return
+        }
+
+        const pallet = this.pallets.find(id)
+
+        if (!pallet) {
+            this.logger.warn(`Pallet ${id} not found`)
+            return
+        }
+
+        for (const [name, value] of Object.entries(pallet.tokens)) {
+            this.add({
+                name,
+                value,
+                source: `pallet:${id}`,
+            })
+        }
     }
 
     public async loadThemeTokens() {
