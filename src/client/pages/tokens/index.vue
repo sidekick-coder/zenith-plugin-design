@@ -165,10 +165,11 @@ onMounted(load)
                         variant="ghost"
                         size="icon"
                     >
-                        <Icon name="Edit" />
+                        <Icon :name="row.source === 'config' ? 'Edit' : 'Edit2'" />
                     </ZBtn>
                 </DialogForm>
                 <AlertButton
+                    v-if="row.source === 'config'"
                     variant="ghost"
                     size="icon"
                     :loading="deletingItems.includes(row.name)"

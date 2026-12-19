@@ -2,16 +2,16 @@ background: "ref:color-surface0"
 foreground: "ref:color-text"
 
 primary: "ref:color-{{ options.accent }}"
-primary_foreground: "ref:color-lavender"
+primary-foreground: "ref:color-crust"
 
 secondary: "ref:color-teal"
-secondary_foreground: "ref:color-lavender"
+secondary-foreground: "ref:color-text"
 
 accent: "ref:color-yellow"
-accent_foreground: "ref:color-lavender"
+accent-foreground: "ref:color-text"
 
 destructive: "ref:color-red"
-destructive_foreground: "ref:color-lavender"
+destructive-foreground: "ref:color-text"
 
 muted: "ref:color-surface1"
-muted_foreground: "ref:color-subtext1"
+muted-foreground: "ref:color-subtext1"
