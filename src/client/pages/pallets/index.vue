@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, DialogForm, Icon, PageSubtitle, PageTitle, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { Card, CardContent, DialogForm, Icon, PageSubtitle, PageTitle, Switch, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
+import type { ConfigSchema } from '#shared/schemas/configSchema.ts'
 import parseToken from '#shared/utils/parseToken.ts'
 
 type PalletListItem = PalletSchema & { source: string }
@@ -12,6 +13,8 @@ const items = ref<PalletListItem[]>([])
 const search = ref('')
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+const activatingItem = ref<string>()
+const activePallet = ref<string>()
 
 const previewTokens = ['primary', 'secondary', 'accent', 'success', 'warning', 'info', 'danger']
 
@@ -42,9 +45,14 @@ async function load() {
     loading.value = true
 
     const [error, response] = await fetcher.try<PalletListItem[]>('/api/design/pallets')
+    const [configError, config] = await fetcher.try<ConfigSchema>('/api/design/config')
 
     if (!error) {
         items.value = response
+    }
+
+    if (!configError) {
+        activePallet.value = config.pallet
     }
 
     loading.value = false
@@ -72,6 +80,25 @@ async function destroy(id: string) {
 
     if (!error) {
         await load()
+    }
+}
+
+async function activate(id: string) {
+    activatingItem.value = id
+
+    const [error] = await fetcher.try(`/api/design/pallets/${encodeURIComponent(id)}/activate`, { method: 'POST', })
+
+    if (error) {
+        activatingItem.value = undefined
+        return
+    }
+
+    window.location.reload()
+}
+
+function toggleActivation(id: string, enabled: boolean) {
+    if (enabled) {
+        activate(id)
     }
 }
 
@@ -141,6 +168,12 @@ onMounted(load)
                 </div>
 
                 <div class="flex shrink-0 items-center gap-1">
+                    <Switch
+                        :model-value="activePallet === row.id"
+                        :disabled="activatingItem !== undefined"
+                        :aria-label="$t('Activate pallet')"
+                        @update:model-value="toggleActivation(row.id, $event)"
+                    />
                     <ZBtn
                         variant="ghost"
                         size="icon"

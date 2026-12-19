@@ -156,7 +156,7 @@ export default class PalletService {
 
         const tokens: Record<string, string> = {}
 
-        const all = Array.isArray(payload.tokens) ? payload.tokens : []
+        const all = Array.isArray(payload.tokens) ? payload.tokens : [payload.tokens]
         const records = all.filter(v => typeof v === 'object') as Record<string, string>[]
         const references = all.filter(v => typeof v === 'string') as string[]
 
