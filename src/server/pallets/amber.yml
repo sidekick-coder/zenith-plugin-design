@@ -1,0 +1,46 @@
+id: amber
+name: Amber
+description: A warm amber design pallet.
+tokens:
+    background: "color:#fffbeb"
+    foreground: "color:#451a03"
+
+    sunken: "color:#fef3c7"
+    sunken-foreground: "color:#451a03"
+
+    raised: "color:#ffffff"
+    raised-foreground: "color:#451a03"
+
+    elevated: "color:#ffffff"
+    elevated-foreground: "color:#451a03"
+
+    overlay: "color:#fde68a"
+    overlay-foreground: "color:#451a03"
+
+    muted: "color:#fef3c7"
+    muted-foreground: "color:#92400e"
+
+    border: "color:#fcd34d"
+    ring: "color:#d97706"
+    input: "color:#fcd34d"
+
+    primary: "color:#d97706"
+    primary-foreground: "color:#fffbeb"
+
+    secondary: "color:#fef3c7"
+    secondary-foreground: "color:#451a03"
+
+    accent: "color:#fde68a"
+    accent-foreground: "color:#451a03"
+
+    success: "color:#d97706"
+    success-foreground: "color:#fffbeb"
+
+    warning: "color:#fde68a"
+    warning-foreground: "color:#451a03"
+
+    info: "color:#d97706"
+    info-foreground: "color:#fffbeb"
+
+    danger: "color:#dc2626"
+    danger-foreground: "color:#ffffff"
