@@ -1,17 +1,45 @@
-background: "ref:color-surface0"
+# neutral
+background: "ref:color-base"
 foreground: "ref:color-text"
 
+sunken: "ref:color-mantle"
+sunken-foreground: "ref:color-subtext0"
+
+raised: "ref:color-surface0"
+raised-foreground: "ref:color-subtext0"
+
+elevated: "ref:color-overlay0"
+elevated-foreground: "ref:color-overlay2"
+
+overlay: "ref:color-overlay1"
+overlay-foreground: "ref:color-overlay2"
+
+muted: "ref:color-surface1"
+muted-foreground: "ref:color-subtext1"
+
+border: "ref:color-overlay1"
+ring: "ref:color-overlay2"
+input: "ref:color-surface2"
+
+# brading
 primary: "ref:color-{{ options.accent }}"
 primary-foreground: "ref:color-crust"
 
 secondary: "ref:color-teal"
 secondary-foreground: "ref:color-text"
 
-accent: "ref:color-yellow"
-accent-foreground: "ref:color-text"
+accent: "ref:color-surface2"
+accent-foreground: "ref:color-subtext1"
 
-destructive: "ref:color-red"
-destructive-foreground: "ref:color-text"
+# status
+success: "ref:color-green"
+success-foreground: "ref:color-crust"
 
-muted: "ref:color-surface1"
-muted-foreground: "ref:color-subtext1"
+warning: "ref:color-yellow"
+warning-foreground: "ref:color-crust"
+
+info: "ref:color-blue"
+info-foreground: "ref:color-crust"
+
+danger: "ref:color-red"
+danger-foreground: "ref:color-text"

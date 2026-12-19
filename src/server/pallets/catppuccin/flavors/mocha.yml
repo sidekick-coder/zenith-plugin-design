@@ -14,16 +14,17 @@ color-blue: "color:#89b4fa"
 color-lavender: "color:#b4befe"
 
 color-text: "color:#cdd6f4"
+color-crust: "color:#11111b"
+color-base: "color:#1e1e2e"
+color-mantle: "color:#181825"
+
 color-subtext1: "color:#bac2de"
 color-subtext0: "color:#a6adc8"
 
-color-surface0: "color:#1e1e2e"
-color-surface1: "color:#313244"
-color-surface2: "color:#45475a"
+color-surface0: "color:#313244"
+color-surface1: "color:#45475a"
+color-surface2: "color:#585b70"
 
-color-overlay0: "color:#6e6a86"
-color-overlay1: "color:#988ba2"
-color-overlay2: "color:#cdd6f4"
-
-color-crust: "color:#11111b"
+color-overlay0: "color:#6c7086"
+color-overlay1: "color:#7f849c"
 
