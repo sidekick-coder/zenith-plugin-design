@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, DialogForm, Icon, PageSubtitle, PageTitle, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
+import parseToken from '#shared/utils/parseToken.ts'
 
 type PalletListItem = PalletSchema & { source: string }
 
@@ -11,6 +12,8 @@ const items = ref<PalletListItem[]>([])
 const search = ref('')
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+
+const previewTokens = ['primary', 'secondary', 'accent', 'success', 'warning', 'info', 'danger']
 
 const fields = defineFormFields({
     id: {
@@ -22,20 +25,6 @@ const fields = defineFormFields({
         label: $t('Name'),
     },
 })
-
-const columns = defineColumns<PalletSchema>([
-    {
-        id: 'id',
-        label: $t('ID'),
-        field: 'id',
-    },
-    {
-        id: 'name',
-        label: $t('Name'),
-        field: 'name',
-    },
-    { id: 'actions' },
-])
 
 const filteredItems = computed(() => {
     const query = search.value.trim().toLowerCase()
@@ -116,31 +105,60 @@ onMounted(load)
         </div>
     </div>
 
-    <DataTable
-        v-model:loading="loading"
-        :rows="filteredItems"
-        :columns="columns"
-        hide-pagination
+    <Card
+        v-if="loading"
+        class="p-6 text-sm text-muted-foreground"
     >
-        <template #row-actions="{ row }">
-            <div class="flex items-center justify-end gap-2">
-                <ZBtn
-                    variant="ghost"
-                    size="icon"
-                    :to="`/admin/design/pallets/${encodeURIComponent(row.id)}`"
-                >
-                    <Icon name="Eye" />
-                </ZBtn>
-                <AlertButton
-                    v-if="row.source === 'user'"
-                    variant="ghost"
-                    size="icon"
-                    :loading="deletingItems.includes(row.id)"
-                    @confirm="destroy(row.id)"
-                >
-                    <Icon name="Trash2" />
-                </AlertButton>
-            </div>
-        </template>
-    </DataTable>
+        {{ $t('Loading...') }}
+    </Card>
+
+    <div
+        v-else
+        class="flex flex-col gap-3"
+    >
+        <Card
+            v-for="row in filteredItems"
+            :key="row.id"
+            class="p-0"
+        >
+            <CardContent class="flex items-center gap-6 py-4 px-4">
+                <div class="flex flex-col flex-1 gap-2">
+                    <div class="min-w-0 flex-1 font-medium text-foreground">
+                        {{ row.name || row.id }}
+                    </div>
+
+                    <div
+                        class="flex gap-1.5"
+                    >
+                        <div
+                            v-for="token in previewTokens"
+                            :key="token"
+                            class="size-8 rounded border shadow-sm"
+                            :style="{ backgroundColor: parseToken(row.tokens, row.tokens[token] || '').value }"
+                            :title="token"
+                        />
+                    </div>
+                </div>
+
+                <div class="flex shrink-0 items-center gap-1">
+                    <ZBtn
+                        variant="ghost"
+                        size="icon"
+                        :to="`/admin/design/pallets/${encodeURIComponent(row.id)}`"
+                    >
+                        <Icon name="Eye" />
+                    </ZBtn>
+                    <AlertButton
+                        v-if="row.source === 'user'"
+                        variant="ghost"
+                        size="icon"
+                        :loading="deletingItems.includes(row.id)"
+                        @confirm="destroy(row.id)"
+                    >
+                        <Icon name="Trash2" />
+                    </AlertButton>
+                </div>
+            </CardContent>
+        </Card>
+    </div>
 </template>
