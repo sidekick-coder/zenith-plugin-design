@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
+import { computed, onMounted, ref } from 'vue'
+import { defineColumns, defineFormFields, fetcher, toast } from '@sidekick-coder/zenith-kit/client'
 import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { sleep } from '@sidekick-coder/zenith-kit/shared'
+import { orderBy } from 'lodash-es'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
 import TokenValue from '#client/components/TokenValue.vue'
@@ -9,6 +11,9 @@ import TokenValue from '#client/components/TokenValue.vue'
 const items = ref<TokenSchema[]>([])
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+const tokenValues = computed(() => Object.fromEntries(
+    items.value.map(token => [token.name, token.value])
+))
 
 const fields = defineFormFields({
     name: {
@@ -45,9 +50,11 @@ async function load() {
 
     const [error, response] = await fetcher.try<TokenSchema[]>('/api/design/tokens')
 
-    if (!error) {
-        items.value = response
+    if (error) {
+        return
     }
+
+    items.value = orderBy(response, ['source', 'name'], ['asc', 'asc'])
 
     loading.value = false
 }
@@ -62,7 +69,11 @@ async function save(data: TokenSchema) {
         throw error
     }
 
-    await load()
+    toast.success($t('Saved successfully'))
+
+    await sleep(500)
+
+    window.location.reload()
 }
 
 async function destroy(name: string) {
@@ -128,7 +139,10 @@ onMounted(load)
         hide-pagination
     >
         <template #row-value="{ row }">
-            <TokenValue :value="row.value" />
+            <TokenValue
+                :tokens="tokenValues"
+                :value="row.value"
+            />
         </template>
 
         <template #row-actions="{ row }">

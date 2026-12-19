@@ -3,6 +3,7 @@ import { LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
 import type PalletService from './PalletService.ts'
 import { tokenSchema  } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
+import parseToken from '#shared/utils/parseToken.ts'
 
 export interface PalletServiceOptions {
     logger: LoggerService
@@ -76,6 +77,31 @@ export default class TokenService {
 
     public list() {
         return Array.from(this.tokens.values())
+    }
+
+    public record() {
+        const record = {} as Record<string, string>
+
+        for (const token of this.tokens.values()) {
+            record[token.name] = token.value
+        }
+
+        return record
+    }
+
+    public cssVars(){
+        const vars = {} as Record<string, string>
+        const types = ['color']
+        
+        for (const token of this.tokens.values()) {
+            const parsed = parseToken(this.record(), token.value)
+
+            if (types.includes(parsed.type)) {
+                vars[token.name] = parsed.value
+            }
+        }
+
+        return vars
     }
 
     public async put(data: Omit<TokenSchema, 'source'>) {

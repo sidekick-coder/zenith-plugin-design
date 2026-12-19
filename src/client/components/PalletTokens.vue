@@ -132,7 +132,10 @@ async function destroyToken(name: string) {
                 hide-pagination
             >
                 <template #row-value="{ row }">
-                    <TokenValue :value="row.value" />
+                    <TokenValue
+                        :tokens="pallet.tokens"
+                        :value="row.value"
+                    />
                 </template>
                 <template #row-actions="{ row }">
                     <div
