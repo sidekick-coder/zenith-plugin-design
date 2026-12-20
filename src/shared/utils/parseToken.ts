@@ -5,6 +5,12 @@ interface Parsed {
     value: string
 }
 
+export function getTokenType(payload: string) {
+    const [type] = payload.split(':')
+
+    return type
+}
+
 export default function parseToken(tokens: Record<string, string>, value: string): Parsed {
     function resolve(current: string, visited: Set<string>): Parsed {
         const separator = current.indexOf(':')

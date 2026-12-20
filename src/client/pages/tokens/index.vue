@@ -1,19 +1,52 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { defineColumns, defineFormFields, fetcher, toast } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { defineColumns, defineFormFields, fetcher, toast, useRouteQuery } from '@sidekick-coder/zenith-kit/client'
+import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn, ZSelect } from '@sidekick-coder/zenith-kit/components'
 import { sleep } from '@sidekick-coder/zenith-kit/shared'
 import { orderBy } from 'lodash-es'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
 import TokenValue from '#client/components/TokenValue.vue'
+import parseToken, { getTokenType } from '#shared/utils/parseToken.ts'
 
 const items = ref<TokenSchema[]>([])
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+const sourceFilter = useRouteQuery<string, string[]>('source', '', {
+    transform: {
+        get: (value) => value.split(',').filter(Boolean),
+        set: (value) => value.join(','),
+    }
+})
+
+const typeFilter = useRouteQuery<string, string[]>('value_type', '', {
+    transform: {
+        get: (value) => value.split(',').filter(Boolean),
+        set: (value) => value.join(','),
+    }
+})
+
+const sources = ref<{ value: string, label: string }[]>([])
+const types = ref<{ value: string, label: string }[]>([])
 const tokenValues = computed(() => Object.fromEntries(
     items.value.map(token => [token.name, token.value])
 ))
+
+const filtered = computed(() => items.value.filter(token => {
+    const type = getTokenType(token.value)
+
+    let result = true
+
+    if (sourceFilter.value.length) {
+        result = result && sourceFilter.value.includes(token.source || '')
+    }
+
+    if (typeFilter.value.length) {
+        result = result && typeFilter.value.includes(type)
+    }
+
+    return result
+}))
 
 const fields = defineFormFields({
     name: {
@@ -53,6 +86,23 @@ async function load() {
     if (error) {
         return
     }
+
+    sources.value = response
+        .map(token => token.source || '')
+        .filter(source => source !== '')
+        .filter((source, index, self) => self.indexOf(source) === index)
+        .map(source => ({
+            value: source,
+            label: source,
+        }))
+
+    types.value = response
+        .map(token => parseToken(tokenValues.value, token.value).type)
+        .filter((type, index, self) => self.indexOf(type) === index)
+        .map(type => ({
+            value: type,
+            label: type,
+        }))
 
     items.value = orderBy(response, ['source', 'name'], ['asc', 'asc'])
 
@@ -110,7 +160,24 @@ onMounted(load)
             <PageSubtitle>{{ $t('Manage design tokens') }}</PageSubtitle>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-3">
+            <ZSelect
+                v-model="sourceFilter"
+                class="w-40"
+                :options="sources"
+                :placeholder="$t('All sources')"
+                multiple
+                clearable
+            />
+            <ZSelect
+                v-model="typeFilter"
+                class="w-40"
+                :options="types"
+                :placeholder="$t('All types')"
+                multiple
+                clearable
+            />
+
             <z-btn
                 :handler="refresh"
                 variant="outline"
@@ -133,8 +200,8 @@ onMounted(load)
     </div>
 
     <DataTable
-        v-model:rows="items"
         v-model:loading="loading"
+        :rows="filtered"
         :columns="columns"
         hide-pagination
     >
@@ -165,11 +232,11 @@ onMounted(load)
                         variant="ghost"
                         size="icon"
                     >
-                        <Icon :name="row.source === 'config' ? 'Edit' : 'Edit2'" />
+                        <Icon :name="row.source === 'custom' ? 'Edit' : 'Edit2'" />
                     </ZBtn>
                 </DialogForm>
                 <AlertButton
-                    v-if="row.source === 'config'"
+                    v-if="row.source === 'custom'"
                     variant="ghost"
                     size="icon"
                     :loading="deletingItems.includes(row.name)"
