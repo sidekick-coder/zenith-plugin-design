@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { defineColumns, defineFormFields, fetcher, toast, useRouteQuery } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn, ZSelect } from '@sidekick-coder/zenith-kit/components'
+import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, TextField, ZAlertButton as AlertButton, ZBtn, ZSelect } from '@sidekick-coder/zenith-kit/components'
 import { sleep } from '@sidekick-coder/zenith-kit/shared'
 import { orderBy } from 'lodash-es'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
@@ -12,6 +12,7 @@ import parseToken, { getTokenType } from '#shared/utils/parseToken.ts'
 const items = ref<TokenSchema[]>([])
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+const search = useRouteQuery('search', '')
 const sourceFilter = useRouteQuery<string, string[]>('source', '', {
     transform: {
         get: (value) => value.split(',').filter(Boolean),
@@ -34,8 +35,13 @@ const tokenValues = computed(() => Object.fromEntries(
 
 const filtered = computed(() => items.value.filter(token => {
     const type = getTokenType(token.value)
+    const query = search.value.trim().toLowerCase()
 
     let result = true
+
+    if (query) {
+        result = token.name.toLowerCase().includes(query) || token.value.toLowerCase().includes(query)
+    }
 
     if (sourceFilter.value.length) {
         result = result && sourceFilter.value.includes(token.source || '')
@@ -161,6 +167,11 @@ onMounted(load)
         </div>
 
         <div class="flex items-center gap-3">
+            <TextField
+                v-model="search"
+                class="w-44"
+                :placeholder="$t('Search')"
+            />
             <ZSelect
                 v-model="sourceFilter"
                 class="w-40"
