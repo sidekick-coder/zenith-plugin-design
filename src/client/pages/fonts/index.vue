@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
+import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn, Switch } from '@sidekick-coder/zenith-kit/components'
 import { fontSchema } from '#shared/schemas/fontSchema.ts'
 import type { FontSchema } from '#shared/schemas/fontSchema.ts'
 
 const items = ref<FontSchema[]>([])
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
+const togglingItems = ref<string[]>([])
 
 const fields = defineFormFields({
     id: { component: 'hidden', },
@@ -22,6 +23,11 @@ const fields = defineFormFields({
 })
 
 const columns = defineColumns<FontSchema>([
+    {
+        id: 'enabled',
+        label: $t('Enabled'),
+        field: 'enabled',
+    },
     {
         id: 'name',
         label: $t('Name'),
@@ -85,6 +91,22 @@ async function destroy(id: string) {
     }
 }
 
+async function toggle(id: string) {
+    togglingItems.value.push(id)
+
+    const [error, response] = await fetcher.try<FontSchema>(`/api/design/fonts/${encodeURIComponent(id)}/toggle`, { method: 'POST', })
+
+    togglingItems.value = togglingItems.value.filter(item => item !== id)
+
+    if (!error) {
+        const font = items.value.find(item => item.id === id)
+
+        if (font) {
+            font.enabled = response.enabled
+        }
+    }
+}
+
 onMounted(load)
 </script>
 
@@ -115,6 +137,15 @@ onMounted(load)
         :columns="columns"
         hide-pagination
     >
+        <template #row-enabled="{ row }">
+            <Switch
+                :model-value="row.enabled"
+                :label="$t('Active')"
+                :disabled="togglingItems.includes(row.id)"
+                @update:model-value="toggle(row.id)"
+            />
+        </template>
+
         <template #row-actions="{ row }">
             <div class="flex items-center justify-end gap-2">
                 <DialogForm

@@ -1,7 +1,7 @@
 import path from 'path'
 import fs from 'fs'
 import { $try, LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
-import { dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
+import { config, dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
 import { yml } from '@sidekick-coder/zenith-kit/shared'
 import { fontSchema  } from '#shared/schemas/fontSchema.ts'
 import type { FontSchema } from '#shared/schemas/fontSchema.ts'
@@ -40,7 +40,10 @@ export default class FontService {
     }
 
     public add(font: FontSchema) {
-        this.fonts.set(font.id, font)
+        this.fonts.set(font.id, {
+            ...font,
+            enabled: config.get(`design.fonts.${font.id}.enabled`, font.enabled),
+        })
     }
 
     public find(id: string) {
@@ -51,12 +54,33 @@ export default class FontService {
         return Array.from(this.fonts.values())
     }
 
+    public toggle(id: string) {
+        const font = this.find(id)
+
+        if (!font) {
+            return
+        }
+
+        const enabled = !font.enabled
+
+        config.set(`design.fonts.${id}.enabled`, enabled)
+        this.add({
+            ...font,
+            enabled,
+        })
+
+        return this.find(id)
+    }
+
     public async put(payload: FontSchema) {
         const font = validator.validate(payload, fontSchema)
         const filename = dataPath('fonts', font.id, 'index.yml')
+        const definition = { ...font }
+
+        delete definition.enabled
 
         await fs.promises.mkdir(path.dirname(filename), { recursive: true })
-        await fs.promises.writeFile(filename, yml.stringify(font), 'utf-8')
+        await fs.promises.writeFile(filename, yml.stringify(definition), 'utf-8')
 
         this.add({
             ...font,

@@ -25,6 +25,7 @@ export function fontSchema() {
         source: v.optional(v.string(), 'unknown'),
         name: v.string(),
         description: v.optional(v.string(), ''),
+        enabled: v.optional(v.boolean(), false),
         face: v.optional(v.extras.array(face), []),
         link: v.optional(v.extras.array(link), []),
     })
