@@ -1,4 +1,4 @@
-import { defineListener } from '@sidekick-coder/zenith-kit/server'
+import { config, defineListener } from '@sidekick-coder/zenith-kit/server'
 import design from '#server/facades/design.ts'
 
 export default defineListener('http:context', ({ context }) => {
@@ -17,8 +17,10 @@ export default defineListener('http:context', ({ context }) => {
     lines.push('}')
 
     client.addStyle({
-        id: 'tokens',
+        id: 'design-tokens',
         innerHTML: lines.join('\n'),
         tagPosition: 'bodyOpen'
     })
+
+    client.config.set('design', config.get('design', {}))
 })

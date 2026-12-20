@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
+import { computed, ref } from 'vue'
+import { config, defineFormFields, fetcher, useFetch } from '@sidekick-coder/zenith-kit/client'
 import { Card, CardContent, DialogForm, Icon, PageSubtitle, PageTitle, Switch, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
-import type { ConfigSchema } from '#shared/schemas/configSchema.ts'
 import parseToken from '#shared/utils/parseToken.ts'
 
 type PalletListItem = PalletSchema & { source: string }
 
-const items = ref<PalletListItem[]>([])
+const { response: items, refresh } = useFetch<PalletListItem[]>('/api/design/pallets', { default: () => [], })
+
 const search = ref('')
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
 const activatingItem = ref<string>()
-const activePallet = ref<string>()
+
+const active = config.get('design.pallet', null)
 
 const previewTokens = ['primary', 'secondary', 'accent', 'success', 'warning', 'info', 'danger']
 
@@ -37,26 +38,9 @@ const filteredItems = computed(() => {
     }
 
     return items.value.filter(item => {
-        return item.id.toLowerCase().includes(query) || item.name.toLowerCase().includes(query)
+        return item.id.toLowerCase().includes(query) || item.name?.toLowerCase().includes(query)
     })
 })
-
-async function load() {
-    loading.value = true
-
-    const [error, response] = await fetcher.try<PalletListItem[]>('/api/design/pallets')
-    const [configError, config] = await fetcher.try<ConfigSchema>('/api/design/config')
-
-    if (!error) {
-        items.value = response
-    }
-
-    if (!configError) {
-        activePallet.value = config.pallet
-    }
-
-    loading.value = false
-}
 
 async function create(data: PalletCreateSchema) {
     const [error] = await fetcher.try('/api/design/pallets', {
@@ -68,7 +52,7 @@ async function create(data: PalletCreateSchema) {
         throw error
     }
 
-    await load()
+    await refresh()
 }
 
 async function destroy(id: string) {
@@ -79,7 +63,7 @@ async function destroy(id: string) {
     deletingItems.value = deletingItems.value.filter(item => item !== id)
 
     if (!error) {
-        await load()
+        await refresh()
     }
 }
 
@@ -95,14 +79,6 @@ async function activate(id: string) {
 
     window.location.reload()
 }
-
-function toggleActivation(id: string, enabled: boolean) {
-    if (enabled) {
-        activate(id)
-    }
-}
-
-onMounted(load)
 </script>
 
 <template>
@@ -167,20 +143,21 @@ onMounted(load)
                     </div>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-1">
-                    <Switch
-                        :model-value="activePallet === row.id"
-                        :disabled="activatingItem !== undefined"
-                        :aria-label="$t('Activate pallet')"
-                        @update:model-value="toggleActivation(row.id, $event)"
-                    />
+                <div class="flex shrink-0 items-center gap-2">
                     <ZBtn
-                        variant="ghost"
-                        size="icon"
+                        v-if="active !== row.id"
+                        :loading="activatingItem === row.id"
+                        @click="activate(row.id)"
+                    >
+                        {{ $t('Activate') }}
+                    </ZBtn>
+                    <ZBtn
+                        variant="outline"
                         :to="`/admin/design/pallets/${encodeURIComponent(row.id)}`"
                     >
-                        <Icon name="Eye" />
+                        {{ $t('Edit') }}
                     </ZBtn>
+
                     <AlertButton
                         v-if="row.source === 'user'"
                         variant="ghost"
