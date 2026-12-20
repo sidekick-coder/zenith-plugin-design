@@ -13,10 +13,9 @@ const face = v.object({
     format: v.string(),
 })
 
-const link = v.object({
+const link = v.looseObject({
     rel: v.string(),
     href: v.string(),
-    type: v.string(),
     crossorigin: v.optional(v.boolean()),
 })
 
@@ -25,6 +24,7 @@ export function fontSchema() {
         id: v.string(),
         source: v.optional(v.string(), 'unknown'),
         name: v.string(),
+        description: v.optional(v.string(), ''),
         face: v.optional(v.extras.array(face), []),
         link: v.optional(v.extras.array(link), []),
     })

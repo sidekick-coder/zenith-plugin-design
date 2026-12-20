@@ -26,4 +26,11 @@ export default defineListener('admin:registered', ({ admin }) => {
         group: 'design',
         to: '/admin/design/pallets',
     })
+
+    admin.menu.add({
+        label: 'fonts',
+        icon: 'type',
+        group: 'design',
+        to: '/admin/design/fonts',
+    })
 })

@@ -1,7 +1,8 @@
 import path from 'path'
 import fs from 'fs'
 import { $try, LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
-import { dataPath, directoryExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
+import { dataPath, directoryExists, fileExists, readAndParse } from '@sidekick-coder/zenith-kit/server'
+import { yml } from '@sidekick-coder/zenith-kit/shared'
 import { fontSchema  } from '#shared/schemas/fontSchema.ts'
 import type { FontSchema } from '#shared/schemas/fontSchema.ts'
 
@@ -23,6 +24,7 @@ export default class FontService {
         this.logger = options.logger ?? new LoggerService()
 
         this.fonts = new Map()
+        this.sources = new Map()
 
         // defaults
         this.addSource({
@@ -41,16 +43,41 @@ export default class FontService {
         this.fonts.set(font.id, font)
     }
 
-    public remove(id: string) {
-        this.fonts.delete(id)
-    }
-
     public find(id: string) {
         return this.fonts.get(id)
     }
 
     public list() {
         return Array.from(this.fonts.values())
+    }
+
+    public async put(payload: FontSchema) {
+        const font = validator.validate(payload, fontSchema)
+        const filename = dataPath('fonts', font.id, 'index.yml')
+
+        await fs.promises.mkdir(path.dirname(filename), { recursive: true })
+        await fs.promises.writeFile(filename, yml.stringify(font), 'utf-8')
+
+        this.add({
+            ...font,
+            source: 'user',
+        })
+    }
+
+    public async remove(id: string) {
+        const filename = dataPath('fonts', id, 'index.yml')
+
+        if (!(await fileExists(filename))) {
+            this.logger.warn('font file does not exist', { filename })
+            return
+        }
+
+        await fs.promises.rm(path.dirname(filename), {
+            recursive: true,
+            force: true,
+        })
+
+        this.fonts.delete(id)
     }
 
     public addSource(source: FontSource) {

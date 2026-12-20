@@ -1,10 +1,8 @@
 import { LoggerService } from '@sidekick-coder/zenith-kit/shared'
 import type { SystemSchema } from '@sidekick-coder/zenith-plugin-design/shared'
-import type PalletService from './PalletService.ts'
 
 export interface SystemServiceOptions {
     logger: LoggerService
-    pallets: PalletService
 }
 
 export default class SystemService {

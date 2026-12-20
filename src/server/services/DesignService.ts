@@ -2,6 +2,7 @@ import { LoggerService } from '@sidekick-coder/zenith-kit/shared'
 import TokenService from './TokenService.ts'
 import PalletService from './PalletService.ts'
 import SystemService from './SystemService.ts'
+import FontService from './FontService.ts'
 
 export interface DesignServiceOptions {
     logger?: LoggerService
@@ -12,6 +13,7 @@ export default class DesignService {
 
     public pallets: PalletService
     public tokens: TokenService
+    public fonts: FontService
     public systems: SystemService
 
     public logger: LoggerService
@@ -21,6 +23,7 @@ export default class DesignService {
 
         this.pallets = new PalletService({ logger: this.logger })
         this.systems = new SystemService({ logger: this.logger  })
+        this.fonts = new FontService({ logger: this.logger })
 
         this.tokens = new TokenService({
             logger: this.logger,
@@ -31,6 +34,7 @@ export default class DesignService {
 
     public async load() {
         await this.pallets.load()
+        await this.fonts.load()
         await this.tokens.load()
     }
 }
