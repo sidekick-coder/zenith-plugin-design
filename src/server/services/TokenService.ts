@@ -1,23 +1,28 @@
 import { config } from '@sidekick-coder/zenith-kit/server'
 import { LoggerService, validator } from '@sidekick-coder/zenith-kit/shared'
 import type PalletService from './PalletService.ts'
-import { tokenSchema  } from '#shared/schemas/tokenSchema.ts'
+import type SystemService from './SystemService.ts'
+import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
 import parseToken from '#shared/utils/parseToken.ts'
 
 export interface PalletServiceOptions {
     logger: LoggerService
     pallets: PalletService
+    systems: SystemService
 }
 
 export default class TokenService {
     public tokens: Map<string, TokenSchema>
+
     public pallets: PalletService
     public logger: LoggerService
+    public systems: SystemService
 
     constructor(options: PalletServiceOptions) {
         this.pallets = options.pallets
         this.logger = options.logger
+        this.systems = options.systems
         this.tokens = new Map()
     }
 
@@ -35,7 +40,7 @@ export default class TokenService {
             this.add({
                 name,
                 value: token.value,
-                source: 'config',
+                source: 'custom',
             })
         }
     }
@@ -63,13 +68,26 @@ export default class TokenService {
         }
     }
 
+    public async loadSystemTokens() {
+        for (const system of this.systems.list()) {
+            for (const [name, value] of Object.entries(system.tokens)) {
+                this.add({
+                    name,
+                    value,
+                    source: `system:${system.id}`,
+                })
+            }
+        }
+    }
+
     public async loadThemeTokens() {
         // later load theme tokens
     }
 
-    public async load(){
+    public async load() {
         this.tokens.clear()
 
+        await this.loadSystemTokens()
         await this.loadConfigTokens()
         await this.loadPalletTokens()
         await this.loadThemeTokens()
@@ -89,10 +107,10 @@ export default class TokenService {
         return record
     }
 
-    public cssVars(){
+    public cssVars() {
         const vars = {} as Record<string, string>
         const types = ['color']
-        
+
         for (const token of this.tokens.values()) {
             const parsed = parseToken(this.record(), token.value)
 
@@ -107,15 +125,12 @@ export default class TokenService {
     public async put(data: Omit<TokenSchema, 'source'>) {
         config.set(`design.tokens.${data.name}`, data.value)
 
-        this.add({
-            ...data,
-            source: 'config',
-        })
+        await this.load()
     }
 
     public async remove(name: string) {
         config.unset(`design.tokens.${name}`)
 
-        this.tokens.delete(name)
+        await this.load()
     }
 }
