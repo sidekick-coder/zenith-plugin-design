@@ -9,16 +9,16 @@ raised: "ref:color-surface0"
 raised-foreground: "ref:color-subtext0"
 
 elevated: "ref:color-overlay0"
-elevated-foreground: "ref:color-overlay2"
+elevated-foreground: "ref:color-subtext1"
 
 overlay: "ref:color-overlay1"
-overlay-foreground: "ref:color-overlay2"
+overlay-foreground: "ref:color-subtext1"
 
 muted: "ref:color-surface1"
 muted-foreground: "ref:color-subtext1"
 
 border: "ref:color-overlay1"
-ring: "ref:color-overlay2"
+ring: "ref:color-overlay1"
 input: "ref:color-surface2"
 
 # brading
