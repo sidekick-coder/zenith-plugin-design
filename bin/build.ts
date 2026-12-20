@@ -8,7 +8,7 @@ async function expose(){
         index: 'src/server/expose.ts',
         outDir: 'dist/expose-server',
         tsconfig: 'tsconfig.server.json',
-        externals: ['@sidekick-coder/zenith-kit'],
+        externals: ['@sidekick-coder/zenith-kit', 'valibot'],
         folders: [
             'src/server/facades',
             'src/server/contracts',
@@ -31,6 +31,7 @@ async function expose(){
         index: 'src/client/expose.ts',
         folders: ['src/client/utils'],
         outDir: 'dist/expose-client',
+        tsconfig: 'tsconfig.client.json',
         externals: ['@sidekick-coder/zenith-kit'],
     })
 }

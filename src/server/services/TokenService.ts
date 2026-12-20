@@ -4,7 +4,7 @@ import type PalletService from './PalletService.ts'
 import type SystemService from './SystemService.ts'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
-import parseToken from '#shared/utils/parseToken.ts'
+import { parseToken } from '#shared/utils/parseToken.ts'
 
 export interface PalletServiceOptions {
     logger: LoggerService

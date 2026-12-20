@@ -11,7 +11,7 @@ export function getTokenType(payload: string) {
     return type
 }
 
-export default function parseToken(tokens: Record<string, string>, value: string): Parsed {
+export function parseToken(tokens: Record<string, string>, value: string): Parsed {
     function resolve(current: string, visited: Set<string>): Parsed {
         const separator = current.indexOf(':')
         const type = separator === -1 ? 'literal' : current.slice(0, separator)

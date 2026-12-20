@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import parseToken from '#shared/utils/parseToken.ts'
+import { parseToken } from '#shared/utils/parseToken.ts'
 
 const props = defineProps<{
     tokens: Record<string, string>

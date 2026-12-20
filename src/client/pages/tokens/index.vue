@@ -7,7 +7,7 @@ import { orderBy } from 'lodash-es'
 import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
 import type { TokenSchema } from '#shared/schemas/tokenSchema.ts'
 import TokenValue from '#client/components/TokenValue.vue'
-import parseToken, { getTokenType } from '#shared/utils/parseToken.ts'
+import { parseToken, getTokenType } from '#shared/utils/parseToken.ts'
 
 const items = ref<TokenSchema[]>([])
 const loading = ref(false)

@@ -26,12 +26,6 @@ export default class FontService {
         this.fonts = new Map()
         this.sources = new Map()
 
-        // defaults
-        this.addSource({
-            id: 'default',
-            directory: path.resolve(import.meta.dirname, '../fonts'),
-        })
-
         // user
         this.addSource({
             id: 'user',
@@ -43,6 +37,7 @@ export default class FontService {
         this.fonts.set(font.id, {
             ...font,
             enabled: config.get(`design.fonts.${font.id}.enabled`, font.enabled),
+            context: config.get(`design.fonts.${font.id}.context`, font.context),
         })
     }
 

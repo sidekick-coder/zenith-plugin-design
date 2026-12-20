@@ -4,7 +4,7 @@ import { config, defineFormFields, fetcher, useFetch } from '@sidekick-coder/zen
 import { Card, CardContent, DialogForm, Icon, PageSubtitle, PageTitle, Switch, TextField, ZAlertButton as AlertButton, ZBtn } from '@sidekick-coder/zenith-kit/components'
 import { palletSchema } from '#shared/schemas/palletSchema.ts'
 import type { PalletCreateSchema, PalletSchema } from '#shared/schemas/palletSchema.ts'
-import parseToken from '#shared/utils/parseToken.ts'
+import { parseToken } from '#shared/utils/parseToken.ts'
 
 type PalletListItem = PalletSchema & { source: string }
 

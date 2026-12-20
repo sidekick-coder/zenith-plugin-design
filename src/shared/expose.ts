@@ -1,7 +1,7 @@
 export * from './schemas/configSchema.ts'
+export * from './schemas/fontSchema.ts'
 export * from './schemas/palletSchema.ts'
 export * from './schemas/systemSchema.ts'
 export * from './schemas/tokenSchema.ts'
 export * from './utils/defineSystem.ts'
 export * from './utils/parseToken.ts'
-export { default as parseToken } from './utils/parseToken.ts'

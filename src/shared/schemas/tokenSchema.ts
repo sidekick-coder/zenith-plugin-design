@@ -1,8 +1,10 @@
 import { validator } from '@sidekick-coder/zenith-kit/shared'
-import type { ValidatorOutput } from '@sidekick-coder/zenith-kit/shared'
+import type { ValidatorInput, ValidatorOutput } from '@sidekick-coder/zenith-kit/shared'
 
 export interface TokenSchema extends ValidatorOutput<typeof tokenSchema> {}
 export interface TokenRecordSchema extends ValidatorOutput<typeof tokenSchema.record> {}
+export interface TokenCssSchema extends ValidatorOutput<typeof tokenSchema.css> {}
+export interface TokenCssInputSchema extends ValidatorInput<typeof tokenSchema.css> {}
 
 const v = validator.v 
 
@@ -13,6 +15,11 @@ export function tokenSchema() {
         source: v.optional(v.string()),
     })
 }
+
+tokenSchema.css = () => v.object({
+    root: v.optional(v.string(), ':root'),
+    source: v.optional(v.extras.array(v.string()), []),
+})
 
 tokenSchema.record = () => validator.create(v => v.pipe(
     v.record(v.string(), v.union([tokenSchema(), v.string()])),

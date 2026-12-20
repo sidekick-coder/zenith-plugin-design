@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { defineColumns, defineFormFields, fetcher } from '@sidekick-coder/zenith-kit/client'
-import { DataTable, DialogForm, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn, Switch } from '@sidekick-coder/zenith-kit/components'
+import { ZDataTable as DataTable, DialogForm, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Icon, PageSubtitle, PageTitle, ZAlertButton as AlertButton, ZBtn, Switch } from '@sidekick-coder/zenith-kit/components'
+import { validator } from '@sidekick-coder/zenith-kit/shared'
 import { fontSchema } from '#shared/schemas/fontSchema.ts'
 import type { FontSchema } from '#shared/schemas/fontSchema.ts'
 
@@ -9,6 +10,7 @@ const items = ref<FontSchema[]>([])
 const loading = ref(false)
 const deletingItems = ref<string[]>([])
 const togglingItems = ref<string[]>([])
+const googleFontDialogOpen = ref(false)
 
 const fields = defineFormFields({
     id: { component: 'hidden', },
@@ -22,11 +24,19 @@ const fields = defineFormFields({
     },
 })
 
+const googleFontFields = defineFormFields({
+    name: {
+        component: 'text-field',
+        label: $t('Font name'),
+    },
+})
+const googleFontSchema = validator.create(v => v.object({ name: v.string(), }))
+
 const columns = defineColumns<FontSchema>([
     {
         id: 'enabled',
-        label: $t('Enabled'),
         field: 'enabled',
+        class: 'max-w-4',
     },
     {
         id: 'name',
@@ -62,21 +72,50 @@ async function load() {
     loading.value = false
 }
 
-async function save(data: FontSchema) {
-    const id = data.id || data.name.trim().toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
+async function save(data: Omit<FontSchema, 'source'>) {
     const [error] = await fetcher.try('/api/design/fonts', {
         method: 'PUT',
-        data: {
-            ...data,
-            id,
-        },
+        data: data,
     })
 
     if (!error) {
         await load()
     }
+}
+
+async function addGoogleFont(data: { name: string }) {
+    const name = data.name.trim()
+    const id = name.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+
+    const family = encodeURIComponent(name).replace(/%20/g, '+')
+
+    await save({
+        id,
+        name,
+        description: `${name} Google Font`,
+        enabled: false,
+        face: [],
+        link: [
+            {
+                id: 'google-fonts-api',
+                rel: 'preconnect',
+                href: 'https://fonts.googleapis.com',
+            },
+            {
+                id: 'google-fonts-static',
+                rel: 'preconnect',
+                crossorigin: true,
+                href: 'https://fonts.gstatic.com',
+            },
+            {
+                id: `font-${id}`,
+                rel: 'stylesheet',
+                href: `https://fonts.googleapis.com/css2?family=${family}:ital,wght@0,100..900;1,100..900&display=swap`,
+            },
+        ],
+    })
 }
 
 async function destroy(id: string) {
@@ -117,18 +156,43 @@ onMounted(load)
             <PageSubtitle>{{ $t('Manage design fonts') }}</PageSubtitle>
         </div>
 
-        <DialogForm
-            :fields="fields"
-            :schema="fontSchema()"
-            :values="{ id: '' }"
-            :title="$t('Add new font')"
-            :description="$t('Create a design font')"
-            :handle="save"
-        >
-            <ZBtn>
-                {{ $t('Add new') }}
-            </ZBtn>
-        </DialogForm>
+        <div class="flex items-center gap-2">
+            <DialogForm
+                :fields="fields"
+                :schema="fontSchema()"
+                :values="{ id: '' }"
+                :title="$t('Add new font')"
+                :description="$t('Create a design font')"
+                :handle="save"
+            >
+                <ZBtn>
+                    {{ $t('Add new') }}
+                </ZBtn>
+            </DialogForm>
+            <DropdownMenu>
+                <DropdownMenuTrigger as-child>
+                    <ZBtn
+                        variant="outline"
+                        size="icon"
+                    >
+                        <Icon name="MoreVertical" />
+                    </ZBtn>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuItem @select="googleFontDialogOpen = true">
+                        {{ $t('Add Google Font') }}
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            <DialogForm
+                v-model:open="googleFontDialogOpen"
+                :fields="googleFontFields"
+                :schema="googleFontSchema"
+                :title="$t('Add Google Font')"
+                :description="$t('Create a font from Google Fonts')"
+                :handle="addGoogleFont"
+            />
+        </div>
     </div>
 
     <DataTable
@@ -148,25 +212,13 @@ onMounted(load)
 
         <template #row-actions="{ row }">
             <div class="flex items-center justify-end gap-2">
-                <DialogForm
-                    :title="$t('Edit font')"
-                    :description="$t('Update the font name and description')"
-                    :handle="save"
-                    :schema="fontSchema()"
-                    :fields="{
-                        id: { component: 'hidden' },
-                        name: fields.name,
-                        description: fields.description,
-                    }"
-                    :values="row"
+                <ZBtn
+                    variant="ghost"
+                    size="icon"
+                    :to="`/admin/design/fonts/${row.id}`"
                 >
-                    <ZBtn
-                        variant="ghost"
-                        size="icon"
-                    >
-                        <Icon :name="row.source === 'user' ? 'Edit' : 'Edit2'" />
-                    </ZBtn>
-                </DialogForm>
+                    <Icon :name="row.source === 'user' ? 'Edit' : 'Edit2'" />
+                </ZBtn>
                 <AlertButton
                     v-if="row.source === 'user'"
                     variant="ghost"

@@ -2,14 +2,12 @@ import { defineHandler } from '@sidekick-coder/zenith-kit/server'
 import { validator } from '@sidekick-coder/zenith-kit/shared'
 import { groupBy } from 'lodash-es'
 import design from '#server/facades/design.ts'
-import { parseToken } from '#shared/expose.ts'
+import { tokenSchema } from '#shared/schemas/tokenSchema.ts'
+import { parseToken } from '#shared/utils/parseToken.ts'
 
 export default defineHandler(async ({ query, response }) => {
 
-    const payload = validator.validate(query, v => v.object({
-        root: v.optional(v.string(), ':root'),
-        source: v.optional(v.extras.array(v.string()), []),
-    }))
+    const payload = validator.validate(query, tokenSchema.css())
 
     let tokens = design.tokens.list()
     const record = design.tokens.record()
