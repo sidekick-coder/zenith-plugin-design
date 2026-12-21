@@ -2,7 +2,7 @@ interface Parsed {
     original: string
     raw: string
     type: string
-    value: string
+    value: string | null
 }
 
 export function getTokenType(payload: string) {
@@ -29,7 +29,16 @@ export function parseToken(tokens: Record<string, string>, value: string): Parse
         const name = current.slice(separator + 1)
         const token = tokens[name]
 
-        if (!token || visited.has(name)) {
+        if (token === undefined) {
+            return {
+                original: value,
+                raw: current,
+                type,
+                value: null,
+            }
+        }
+
+        if (visited.has(name)) {
             return {
                 original: value,
                 raw: current,

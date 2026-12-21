@@ -33,7 +33,7 @@ export default defineHandler(async ({ query, response }) => {
         for (const token of tokens) {
             const parsed = parseToken(record, token.value)
 
-            if (!parsed) {
+            if (parsed.value === null) {
                 continue
             }
 

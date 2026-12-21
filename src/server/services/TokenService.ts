@@ -114,7 +114,7 @@ export default class TokenService {
         for (const token of this.tokens.values()) {
             const parsed = parseToken(this.record(), token.value)
 
-            if (types.includes(parsed.type)) {
+            if (types.includes(parsed.type) && parsed.value !== null) {
                 vars[token.name] = parsed.value
             }
         }
