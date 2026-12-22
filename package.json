@@ -17,6 +17,9 @@
         "dist/expose-client",
         "dist/expose-shared"
     ],
+    "publishConfig": {
+        "access": "public"
+    },
     "exports": {
         "./server": {
             "types": "./dist/expose-server/expose.d.mts",
