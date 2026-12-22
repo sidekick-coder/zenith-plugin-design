@@ -1,4 +1,4 @@
-import { i as e } from "./index.es-DxIEFRzK.mjs";
+import { i as e } from "./index.es-BRhdjfiA.mjs";
 // node_modules/@sidekick-coder/zenith-kit/dist/shared/utils/definePlugin.js
 function t(e) {
 	let t = null;
@@ -10,8 +10,8 @@ var n = t(async () => {
 	await e.addSource({
 		id: "design",
 		files: /* #__PURE__ */ Object.assign({
-			"./events/admin.ts": () => import("./admin-8yBztoxP.mjs"),
-			"./events/routes.ts": () => import("./routes-D3I9wNHx.mjs")
+			"./events/admin.ts": () => import("./admin-CS9bld7J.mjs"),
+			"./events/routes.ts": () => import("./routes-BWF0E_yF.mjs")
 		})
 	});
 });

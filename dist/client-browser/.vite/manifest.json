@@ -1,28 +1,28 @@
 {
-  "/tmp/zenith-plugin-design-release-VGp8ac/repository/src/client/assets/styles.css": {
+  "/tmp/zenith-plugin-design-release-rjG9UF/repository/src/client/assets/styles.css": {
     "file": "styles.css",
-    "src": "/tmp/zenith-plugin-design-release-VGp8ac/repository/src/client/assets/styles.css"
+    "src": "/tmp/zenith-plugin-design-release-rjG9UF/repository/src/client/assets/styles.css"
   },
-  "_index.es-DxIEFRzK.mjs": {
-    "file": "index.es-DxIEFRzK.mjs",
+  "_index.es-BRhdjfiA.mjs": {
+    "file": "index.es-BRhdjfiA.mjs",
     "name": "index.es"
   },
   "src/client/events/admin.ts": {
-    "file": "admin-8yBztoxP.mjs",
+    "file": "admin-CS9bld7J.mjs",
     "name": "admin",
     "src": "src/client/events/admin.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_index.es-DxIEFRzK.mjs"
+      "_index.es-BRhdjfiA.mjs"
     ]
   },
   "src/client/events/routes.ts": {
-    "file": "routes-D3I9wNHx.mjs",
+    "file": "routes-BWF0E_yF.mjs",
     "name": "routes",
     "src": "src/client/events/routes.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_index.es-DxIEFRzK.mjs"
+      "_index.es-BRhdjfiA.mjs"
     ],
     "assets": [
       "styles.css"
@@ -34,7 +34,7 @@
     "src": "src/client/index.ts",
     "isEntry": true,
     "imports": [
-      "_index.es-DxIEFRzK.mjs"
+      "_index.es-BRhdjfiA.mjs"
     ],
     "dynamicImports": [
       "src/client/events/admin.ts",

@@ -1,4 +1,4 @@
-import { p as e } from "./index.es-DxIEFRzK.mjs";
+import { p as e } from "./index.es-BRhdjfiA.mjs";
 // src/client/events/admin.ts
 var t = e("admin:registered", ({ admin: e }) => {
 	e.menu.addGroup({

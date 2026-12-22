@@ -768,7 +768,7 @@ function fn(e, t) {
 	}
 	return n.allowSparse === !0 ? i : en(i);
 }
-// node_modules/@sidekick-coder/zenith-kit/dist/shared/rolldown-runtime-QQ38H6s1.js
+// node_modules/@sidekick-coder/zenith-kit/dist/shared/rolldown-runtime-Bl4WtXjF.js
 var pn = Object.create, mn = Object.defineProperty, hn = Object.getOwnPropertyDescriptor, gn = Object.getOwnPropertyNames, _n = Object.getPrototypeOf, vn = Object.prototype.hasOwnProperty, yn = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), bn = (e, t) => {
 	let n = Object.setPrototypeOf({}, null);
 	for (var r in e) mn(n, r, {
@@ -3566,7 +3566,7 @@ function jo(e, t) {
 }
 var Mo = class {
 	constructor(e) {
-		this.refCount = 0, this.maxSize = e?.maxSize ?? 1e3, this.maxAge = e?.maxAge ?? 1 / 0, this.hasMaxAge = isFinite(this.maxAge);
+		this.refCount = 0, this.maxSize = e?.maxSize ?? 1e3, this.maxAge = e?.maxAge ?? 1e400, this.hasMaxAge = isFinite(this.maxAge);
 	}
 	stringify(e) {
 		let t = typeof e;
@@ -7331,7 +7331,7 @@ function Vl(e) {
 	let t = e.match(Ll);
 	return t ? t[1].replace(Rl, "'") : e;
 }
-// node_modules/@sidekick-coder/zenith-kit/dist/shared/ValidatorService-DqP5pt7m.js
+// node_modules/@sidekick-coder/zenith-kit/dist/shared/ValidatorService-fAM_Wgc2.js
 function Hl(e = /* @__PURE__ */ Zo()) {
 	return /* @__PURE__ */ Ec(/* @__PURE__ */ Zo(), /* @__PURE__ */ L((e) => Array.isArray(e) ? e : [e]), /* @__PURE__ */ Qo(e));
 }

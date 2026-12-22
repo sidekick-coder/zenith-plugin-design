@@ -7,8 +7,8 @@
         "dev": "zenith-server -w",
         "lint": "eslint",
         "build": "npm-run-all build:server build:client-node build:client-browser",
-        "build:server": "tsdown",
-        "build:expose": "node bin/build.ts",
+        "build:server": "node bin/build.ts -c server",
+        "build:expose": "node bin/build.ts -c expose",
         "build:client-node": "vite build --config vite.config.node.ts",
         "build:client-browser": "vite build --config vite.config.browser.ts"
     },
@@ -40,7 +40,7 @@
         "#shared/*": "./src/shared/*"
     },
     "dependencies": {
-        "@sidekick-coder/zenith-kit": "^0.7.4",
+        "@sidekick-coder/zenith-kit": "^0.7.5",
         "kysely": "^0.29.9",
         "lodash-es": "^4.18.1",
         "valibot": "^1.5.0"
