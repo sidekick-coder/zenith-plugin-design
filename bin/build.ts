@@ -1,14 +1,11 @@
 import { CliCommand } from '@sidekick-coder/zenith-kit/server'
-import { tsdown, vite } from '@sidekick-coder/zenith-kit/build'
+import { copyResources, generateIndex, tsdown, vite } from '@sidekick-coder/zenith-kit/build'
 
 const program = new CliCommand()
 
-async function expose(){
-    await tsdown({
-        index: 'src/server/expose.ts',
-        outDir: 'dist/expose-server',
-        tsconfig: 'tsconfig.server.json',
-        externals: ['@sidekick-coder/zenith-kit', 'valibot'],
+async function expose() {
+    await generateIndex({
+        filename: 'src/server/expose.ts',
         folders: [
             'src/server/facades',
             'src/server/contracts',
@@ -16,14 +13,25 @@ async function expose(){
     })
 
     await tsdown({
-        index: 'src/shared/expose.ts',
+        entry: 'src/server/expose.ts',
+        outDir: 'dist/expose-server',
+        tsconfig: 'tsconfig.server.json',
+        deps: { neverBundle: ['@sidekick-coder/zenith-kit', 'valibot'], },
+    })
+
+    await generateIndex({
+        filename: 'src/shared/expose.ts',
         folders: [
             'src/shared/schemas',
             'src/shared/utils',
         ],
+    })
+
+    await tsdown({
+        entry: 'src/shared/expose.ts',
         outDir: 'dist/expose-shared',
         tsconfig: 'tsconfig.shared.json',
-        externals: ['@sidekick-coder/zenith-kit']
+        deps: { neverBundle: ['@sidekick-coder/zenith-kit'] }
     })
 
     await vite({
@@ -34,6 +42,22 @@ async function expose(){
         tsconfig: 'tsconfig.client.json',
         externals: ['@sidekick-coder/zenith-kit'],
     })
+}
+
+async function server() {
+    await tsdown({
+        entry: [
+            'src/server/index.ts',
+            'src/server/api/**/*.ts',
+            'src/server/events/**/*.ts',
+        ],
+        outDir: 'dist/server',
+        tsconfig: 'tsconfig.server.json',
+        minify: true,
+        unbundle: true,
+    })
+
+    await copyResources({ 'src/server/pallets': 'dist/server/pallets', })
 }
 
 program.
@@ -48,7 +72,7 @@ program.
         }
 
         if (contexts.includes('server')) {
-            // await server()
+            await server()
         }
 
         if (contexts.includes('expose')) {
