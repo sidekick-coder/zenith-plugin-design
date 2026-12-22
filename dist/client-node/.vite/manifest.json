@@ -1,0 +1,27 @@
+{
+  "src/client/events/admin.ts": {
+    "file": "admin-BNYCwQlo.mjs",
+    "name": "admin",
+    "src": "src/client/events/admin.ts",
+    "isDynamicEntry": true
+  },
+  "src/client/events/routes.ts": {
+    "file": "routes-ApH3Hnsx.mjs",
+    "name": "routes",
+    "src": "src/client/events/routes.ts",
+    "isDynamicEntry": true,
+    "assets": [
+      "styles.css"
+    ]
+  },
+  "src/client/index.ts": {
+    "file": "index.mjs",
+    "name": "index",
+    "src": "src/client/index.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/client/events/admin.ts",
+      "src/client/events/routes.ts"
+    ]
+  }
+}

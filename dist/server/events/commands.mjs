@@ -1,0 +1,1 @@
+import e from"node:path";import{defineListener as t}from"@sidekick-coder/zenith-kit/server";var n=t(`cli:registered`,({cli:t})=>{t.addSource({directory:e.resolve(import.meta.dirname,`../commands`)})});export{n as default};

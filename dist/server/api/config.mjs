@@ -1,0 +1,1 @@
+import{config as e,defineHandler as t}from"@sidekick-coder/zenith-kit/server";import{validator as n}from"@sidekick-coder/zenith-kit/shared";import{configSchema as r}from"../shared/schemas/configSchema.mjs";var i=t(async()=>n.validate(e.get(`design`,{}),r));export{i as default};

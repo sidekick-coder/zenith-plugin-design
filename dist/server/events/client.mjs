@@ -1,0 +1,1 @@
+import{config as e,defineListener as t}from"@sidekick-coder/zenith-kit/server";import n from"../facades/design.mjs";var r=t(`http:context`,({context:t})=>{let r=t.client;r.config.set(`design`,e.get(`design`,{})),r.container.set(`design.fonts`,n.fonts.list())});export{r as default};

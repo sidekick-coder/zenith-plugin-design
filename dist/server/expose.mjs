@@ -1,0 +1,1 @@
+export{default as design}from"./facades/design.mjs";

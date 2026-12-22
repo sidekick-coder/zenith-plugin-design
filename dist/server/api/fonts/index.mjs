@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import t from"../../facades/design.mjs";var n=e(async()=>t.fonts.list());export{n as default};

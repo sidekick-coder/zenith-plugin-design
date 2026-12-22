@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import{validator as t}from"@sidekick-coder/zenith-kit/shared";import n from"../../facades/design.mjs";import{tokenSchema as r}from"../../shared/schemas/tokenSchema.mjs";var i=e(async({body:e})=>{let i=t.validate(e,r);return await n.tokens.put(i),{success:!0}});export{i as default};

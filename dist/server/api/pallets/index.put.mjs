@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import{validator as t}from"@sidekick-coder/zenith-kit/shared";import n from"../../facades/design.mjs";import{palletSchema as r}from"../../shared/schemas/palletSchema.mjs";var i=e(async({body:e})=>{let i=t.validate(e,r);return await n.pallets.put(i),i});export{i as default};

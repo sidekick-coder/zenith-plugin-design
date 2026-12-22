@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import{validator as t}from"@sidekick-coder/zenith-kit/shared";import n from"../../facades/design.mjs";import{fontSchema as r}from"../../shared/schemas/fontSchema.mjs";var i=e(async({body:e})=>{let i=t.validate(e,r);return await n.fonts.put(i),i});export{i as default};

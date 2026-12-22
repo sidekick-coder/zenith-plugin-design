@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import t from"../../facades/design.mjs";var n=e(async()=>(await t.tokens.load(),{success:!0}));export{n as default};

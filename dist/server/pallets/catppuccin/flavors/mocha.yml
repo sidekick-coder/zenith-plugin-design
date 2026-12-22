@@ -1,0 +1,30 @@
+color-rosewater: "color:#f5e0dc"
+color-flamingo: "color:#f2cdcd"
+color-pink: "color:#f5c2e7"
+color-mauve: "color:#cba6f7"
+color-red: "color:#f38ba8"
+color-maroon: "color:#eba0ac"
+color-peach: "color:#fab387"
+color-yellow: "color:#f9e2af"
+color-green: "color:#a6e3a1"
+color-teal: "color:#94e2d5"
+color-sky: "color:#89dceb"
+color-sapphire: "color:#74c7ec"
+color-blue: "color:#89b4fa"
+color-lavender: "color:#b4befe"
+
+color-text: "color:#cdd6f4"
+color-crust: "color:#11111b"
+color-base: "color:#1e1e2e"
+color-mantle: "color:#181825"
+
+color-subtext1: "color:#bac2de"
+color-subtext0: "color:#a6adc8"
+
+color-surface0: "color:#313244"
+color-surface1: "color:#45475a"
+color-surface2: "color:#585b70"
+
+color-overlay0: "color:#6c7086"
+color-overlay1: "color:#7f849c"
+

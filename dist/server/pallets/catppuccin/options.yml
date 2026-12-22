@@ -1,0 +1,30 @@
+flavor:
+    type: select
+    label: Flavor
+    description: Choose a flavor of the Catppuccin theme.
+    default: mocha
+    options:
+        - latte
+        - frappe
+        - macchiato
+        - mocha
+accent:
+    type: select
+    label: Accent Color
+    description: Choose an accent color for the Catppuccin theme.
+    default: mauve
+    options:
+        - rosewater
+        - flamingo
+        - pink
+        - mauve
+        - red
+        - maroon
+        - peach
+        - yellow
+        - green
+        - teal
+        - sky
+        - sapphire
+        - blue
+        - lavender

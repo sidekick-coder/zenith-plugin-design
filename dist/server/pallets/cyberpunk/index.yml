@@ -1,0 +1,46 @@
+id: cyberpunk
+name: Cyberpunk
+description: A neon cyberpunk design pallet.
+tokens:
+    background: "color:#090019"
+    foreground: "color:#f8f8f2"
+
+    sunken: "color:#060010"
+    sunken-foreground: "color:#f8f8f2"
+
+    raised: "color:#17002e"
+    raised-foreground: "color:#f8f8f2"
+
+    elevated: "color:#17002e"
+    elevated-foreground: "color:#f8f8f2"
+
+    overlay: "color:#3a096c"
+    overlay-foreground: "color:#f8f8f2"
+
+    muted: "color:#240046"
+    muted-foreground: "color:#b8a4c9"
+
+    border: "color:#5d1f89"
+    ring: "color:#05d9e8"
+    input: "color:#5d1f89"
+
+    primary: "color:#ff2a6d"
+    primary-foreground: "color:#090019"
+
+    secondary: "color:#240046"
+    secondary-foreground: "color:#f8f8f2"
+
+    accent: "color:#3a096c"
+    accent-foreground: "color:#f8f8f2"
+
+    success: "color:#05d9e8"
+    success-foreground: "color:#090019"
+
+    warning: "color:#ff2a6d"
+    warning-foreground: "color:#090019"
+
+    info: "color:#05d9e8"
+    info-foreground: "color:#090019"
+
+    danger: "color:#ff2a6d"
+    danger-foreground: "color:#090019"

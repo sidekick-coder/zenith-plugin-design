@@ -1,0 +1,1 @@
+import"@sidekick-coder/zenith-kit/shared";var e=class{systems;logger;constructor(e){this.logger=e.logger,this.systems=/* @__PURE__ */ new Map}add(e){this.systems.set(e.id,e)}list(){return Array.from(this.systems.values())}async remove(e){this.systems.delete(e)}};export{e as default};

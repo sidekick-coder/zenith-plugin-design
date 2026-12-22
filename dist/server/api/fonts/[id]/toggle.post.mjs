@@ -1,0 +1,1 @@
+import{defineHandler as e}from"@sidekick-coder/zenith-kit/server";import{validator as t}from"@sidekick-coder/zenith-kit/shared";import n from"../../../facades/design.mjs";var r=e(async({params:e})=>{let r=t.validate(e.id,e=>e.string());return n.fonts.toggle(r)||{success:!1}});export{r as default};

@@ -1,0 +1,1 @@
+import{config as e,defineHandler as t}from"@sidekick-coder/zenith-kit/server";import{validator as n}from"@sidekick-coder/zenith-kit/shared";var r=t(async({params:t})=>{let r=n.validate(t.id,e=>e.string());return{context:e.get(`design.fonts.${r}.context`,[])}});export{r as default};

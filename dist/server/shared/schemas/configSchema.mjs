@@ -1,0 +1,1 @@
+import{LoggerService as e,validator as t}from"@sidekick-coder/zenith-kit/shared";const n=t.v;function r(){return n.object({log_level:n.optional(n.picklist(e.LEVELS),`info`),pallet:n.optional(n.string())})}export{r as configSchema};

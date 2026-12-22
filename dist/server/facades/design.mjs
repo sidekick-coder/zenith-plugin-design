@@ -1,0 +1,1 @@
+import{container as e}from"@sidekick-coder/zenith-kit/server";import t from"../services/DesignService.mjs";const n=e.proxy(t);export{n as default};

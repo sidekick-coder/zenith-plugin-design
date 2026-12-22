@@ -1,0 +1,138 @@
+{
+  "\u0000rolldown/runtime.js": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/assets/styles.css?transform-only": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/assets/styles.css?url": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontContext.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontContext.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontFaces.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontFaces.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontLinks.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/FontLinks.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/PalletOptions.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/PalletOptions.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/PalletTokens.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/PalletTokens.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/TokenValue.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/components/TokenValue.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/events/admin.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/admin-BNYCwQlo.mjs"
+  ],
+  "src/client/events/routes.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/index.ts": [],
+  "src/client/pages/config.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/config.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/fonts/[id].vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/fonts/[id].vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/fonts/index.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/fonts/index.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/pallets/[id].vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/pallets/[id].vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/pallets/index.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/pallets/index.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/tokens/index.vue": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/client/pages/tokens/index.vue?vue&type=script&setup=true&lang.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/shared/schemas/configSchema.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/shared/schemas/fontSchema.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/shared/schemas/palletSchema.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/shared/schemas/tokenSchema.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ],
+  "src/shared/utils/parseToken.ts": [
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/routes-ApH3Hnsx.mjs",
+    "/plugins/01MA2WS4ASGPWBT86E0HCJYMQM/vendor/styles.css"
+  ]
+}

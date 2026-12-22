@@ -1,0 +1,1 @@
+import e from"node:path";import{defineListener as t}from"@sidekick-coder/zenith-kit/server";var n=t(`router:registered`,({router:t})=>{t.addSource({id:`design`,prefix:`/api/design`,directory:e.resolve(import.meta.dirname,`../api`)})});export{n as default};
