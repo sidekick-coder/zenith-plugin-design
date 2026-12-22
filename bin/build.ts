@@ -55,6 +55,7 @@ async function server() {
         tsconfig: 'tsconfig.server.json',
         minify: true,
         unbundle: true,
+        dts: false
     })
 
     await copyResources({ 'src/server/pallets': 'dist/server/pallets', })
