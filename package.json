@@ -1,7 +1,7 @@
 {
     "name": "@sidekick-coder/zenith-plugin-design",
     "description": "A starter template for creating a Zenith plugin.",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "scripts": {
         "start": "NODE_ENV=production zenith serve",
         "dev": "zenith-server -w",
@@ -17,6 +17,9 @@
         "dist/expose-client",
         "dist/expose-shared"
     ],
+    "publishConfig": {
+        "access": "public"
+    },
     "exports": {
         "./server": {
             "types": "./dist/expose-server/expose.d.mts",
@@ -37,7 +40,7 @@
         "#shared/*": "./src/shared/*"
     },
     "dependencies": {
-        "@sidekick-coder/zenith-kit": "^0.7.0",
+        "@sidekick-coder/zenith-kit": "^0.7.4",
         "kysely": "^0.29.9",
         "lodash-es": "^4.18.1",
         "valibot": "^1.5.0"

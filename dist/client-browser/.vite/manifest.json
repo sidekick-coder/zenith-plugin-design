@@ -1,36 +1,28 @@
 {
-  "/tmp/zenith-plugin-design-release-QOCb4y/repository/src/client/assets/styles.css": {
+  "/tmp/zenith-plugin-design-release-VGp8ac/repository/src/client/assets/styles.css": {
     "file": "styles.css",
-    "src": "/tmp/zenith-plugin-design-release-QOCb4y/repository/src/client/assets/styles.css"
+    "src": "/tmp/zenith-plugin-design-release-VGp8ac/repository/src/client/assets/styles.css"
   },
-  "_index.es-C8iasWr2.mjs": {
-    "file": "index.es-C8iasWr2.mjs",
-    "name": "index.es",
-    "imports": [
-      "_rolldown-runtime-DKYsOz5J.mjs"
-    ]
-  },
-  "_rolldown-runtime-DKYsOz5J.mjs": {
-    "file": "rolldown-runtime-DKYsOz5J.mjs",
-    "name": "rolldown-runtime"
+  "_index.es-DxIEFRzK.mjs": {
+    "file": "index.es-DxIEFRzK.mjs",
+    "name": "index.es"
   },
   "src/client/events/admin.ts": {
-    "file": "admin-Drc1wDhu.mjs",
+    "file": "admin-8yBztoxP.mjs",
     "name": "admin",
     "src": "src/client/events/admin.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_index.es-C8iasWr2.mjs"
+      "_index.es-DxIEFRzK.mjs"
     ]
   },
   "src/client/events/routes.ts": {
-    "file": "routes-1voZloNn.mjs",
+    "file": "routes-D3I9wNHx.mjs",
     "name": "routes",
     "src": "src/client/events/routes.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_rolldown-runtime-DKYsOz5J.mjs",
-      "_index.es-C8iasWr2.mjs"
+      "_index.es-DxIEFRzK.mjs"
     ],
     "assets": [
       "styles.css"
@@ -42,7 +34,7 @@
     "src": "src/client/index.ts",
     "isEntry": true,
     "imports": [
-      "_index.es-C8iasWr2.mjs"
+      "_index.es-DxIEFRzK.mjs"
     ],
     "dynamicImports": [
       "src/client/events/admin.ts",
